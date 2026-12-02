@@ -4,6 +4,7 @@
   var catL = function (k) { return typeof catLabel === "function" ? catLabel(k) : k; };
   var cache = function (t) { return t._nn || (t._nn = nm(t.name)); };
   var pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+  try { var ds = document.createElement("script"); ds.src = "chat-data.js?v=2"; ds.async = true; document.head.appendChild(ds); } catch (e) {}
   var pending = null, pendingAge = 0;
   var SE = { free: "FREE", freemium: "FREEMIUM", paid: "PAID", trial: "TRIAL", unverified: "UNVERIFIED" };
   var SA = { free: "مجاني", freemium: "مجاني بحدود / مدفوع", paid: "مدفوع", trial: "تجربة مجانية", unverified: "غير مؤكد" };
@@ -47,59 +48,14 @@
     return { text: A.name + " · " + catL(A.category) + "\n" + desc(c, A) + "\n" + c.T("Plan label: " + st(c, A.status) + " (" + ME[A.status] + ").", "الخطة: " + st(c, A.status) + " (" + MA[A.status] + ").") + "\n" + c.T("Tip: open the official site and check the free plan limits first.", "نصيحة: افتح الموقع الرسمي وراجع حدود الخطة المجانية الأول."), tools: [A] };
   }
 
-  var GREET = [/^(hi|hello|hey|hola|مرحبا|اهلا|سلام|السلام|هاي|صباح|مساء)( |$)/, function (c) { return pick([c.T("Hi! What would you like to create today?", "أهلاً! عايز تعمل إيه النهارده؟"), c.T("Hello! Tell me what you want to do and I'll find the right AI tools.", "مرحباً! قولي عايز تعمل إيه وأدوّرلك على الأدوات المناسبة."), c.T("Hey! Need a tool for video, images, voice, writing or code?", "أهلاً بيك! محتاج أداة لفيديو ولا صور ولا صوت ولا كتابة ولا برمجة؟")]); }];
-  var CHAT = [GREET,
-    [/^(bye|goodbye|see you|مع السلامه|باي|الي اللقاء)( |$)/, function (c) { return pick([c.T("Bye! Come back anytime.", "مع السلامة! ارجع في أي وقت."), c.T("See you soon!", "نشوفك قريب!")]); }],
-    [/^(ok|okay|good|nice|great|cool|تمام|حلو|اوك|ماشي|جميل|رائع|عظيم)$/, function (c) { return c.T("Great! Tell me what you want to do next.", "ممتاز! قولي عايز تعمل إيه بعد كده."); }],
-    [/(thank|thx|شكرا|تسلم|مشكور)/, function (c) { return pick([c.T("You're welcome! Anything else?", "العفو! محتاج حاجة تانية؟"), c.T("Happy to help!", "يسعدني أساعدك!")]); }],
-    [/(how are you|how r u|ازيك|عامل ايه|اخبارك|كيف حالك)/, function (c) { return c.T("I'm doing well, thanks! What would you like to create?", "أنا تمام، شكراً! عايز تعمل إيه؟"); }],
-    [/(who are you|what are you|مين انت|انت مين|انت ايه|من انت|اسمك ايه)/, function (c) { return c.T("I'm VYRO Assistant. I help you find AI tools in this directory and explain how the site works.", "أنا مساعد VYRO. بساعدك تلاقي أدوات ذكاء اصطناعي في الدليل وبشرحلك استخدام الموقع."); }],
-    [/(speak|talk|reply|answer|write).{0,12}(arabic|english)|(بتتكلم|تتكلم|بترد|ترد).{0,10}(عربي|انجليزي|عربيه|انجليزيه)/, function (c) { return c.T("I reply in the language you write in: Arabic or English.", "برد بنفس اللغة اللي بتكتب بيها: عربي أو إنجليزي."); }],
-    [/(are you (an )?(ai|bot|robot|real|human)|انت (ذكاء|بوت|روبوت|انسان|حقيقي)|هل انت)/, function (c) { return c.T("I'm a rule-based assistant for now: I match what you ask against the tools in the directory. I don't invent answers, so if I don't know, I'll say so.", "أنا مساعد بقواعد جاهزة حالياً: بطابق كلامك مع أدوات الدليل. مبألفش إجابات، ولو مش عارف هقولك."); }],
-    [/(what can you do|how can you help|help|بتعمل ايه|تقدر تعمل ايه|تعمل ايه|تساعدني في ايه|ساعدني|مساعده)$/, function (c) { return c.T("I can: suggest tools for a task, plan a project step by step (try \"how do I start a YouTube channel\"), compare two tools, find alternatives, explain plan labels, and show categories.", "أقدر: أرشحلك أدوات لمهمة، وأعملك خطة مشروع خطوة بخطوة (جرّب \"ازاي ابدأ قناة يوتيوب\")، وأقارن بين أداتين، وأجيبلك بدائل، وأشرح الخطط، وأعرض الأقسام."); }],
-    [/(who (made|built|created|owns)|مين (عمل|صمم|انشا|صاحب)|صاحب الموقع)/, function (c) { return c.T("VYRO is built and curated by its owner. I don't have more details to share.", "VYRO من عمل وإدارة صاحب الموقع. ما عنديش تفاصيل أكتر أقولها."); }],
-    [/(is (this|the) (site|website) free|الموقع مجاني|ببلاش|بفلوس)/, function (c) { return c.T("Browsing the directory and using this assistant is free. Individual tools have their own pricing.", "تصفح الدليل واستخدام المساعد مجاني. وكل أداة ليها أسعارها الخاصة."); }],
-    [/(privacy|my data|do you (store|save|collect)|بياناتي|خصوصيه|بتحفظ|بتسجل)/, function (c) { return c.T("This chat runs in your browser and isn't saved on our servers. If you use the mic, your browser's speech service handles the audio. Please don't share personal data.", "الشات ده بيشتغل في متصفحك وما بيتحفظش على سيرفراتنا. ولو استخدمت الميكروفون، خدمة الكلام في متصفحك هي اللي بتعالج الصوت. من فضلك ما تكتبش بيانات شخصية."); }],
-    [/(feedback|complain|contact|support|report a bug|شكوي|تواصل|دعم|اقتراح)/, function (c) { return c.T("There's no public contact form yet. Suggestions go to the site owner directly.", "مفيش نموذج تواصل عام لسه. الاقتراحات بتروح لصاحب الموقع مباشرة."); }]
-  ];
-
-  var DQ = [
-    { id: "video", w: /^(video|videos|فيديو|فيديوهات|فديو|ريلز|reels|shorts|شورتس)$/,
-      q: ["What kind of video? (1) from text, (2) from an image, (3) AI avatar presenter, (4) editing or subtitles. Reply with a number or a few words.", "فيديو إيه بالظبط؟ (١) من نص، (٢) من صورة، (٣) مقدم ذكاء اصطناعي، (٤) مونتاج أو ترجمة. رد برقم أو كلمتين."],
-      o: [[/(text|script|prompt|نص|سكريبت)/, "create a video from text"], [/(image|photo|picture|صور)/, "turn an image to video"], [/(avatar|presenter|talking|مقدم|شخصيه|متحدث|افاتار)/, "ai avatar video presenter"], [/(edit|subtitle|caption|مونتاج|تعديل|ترجم|كابشن)/, "video editing subtitles captions"]] },
-    { id: "image", w: /^(image|images|photo|photos|picture|pictures|صور|صوره|design|تصميم)$/,
-      q: ["What do you need? (1) generate an image, (2) remove a background, (3) a logo, (4) enhance or upscale a photo.", "محتاج إيه؟ (١) أولّد صورة، (٢) أشيل خلفية، (٣) شعار، (٤) أحسّن جودة صورة."],
-      o: [[/(generat|create|make|art|ارسم|صمم|توليد|انشاء)/, "generate an image"], [/(background|خلفي)/, "remove image background"], [/(logo|brand|شعار|لوجو|هويه)/, "make a logo"], [/(upscal|enhanc|improve|restore|تحسين|تكبير|ترميم|جوده)/, "upscale and enhance a photo"]] },
-    { id: "voice", w: /^(voice|audio|speech|صوت)$/,
-      q: ["What kind of audio? (1) text to speech or voiceover, (2) music, (3) clean up noise, (4) transcribe audio.", "صوت إيه؟ (١) تحويل نص لصوت وتعليق صوتي، (٢) موسيقى، (٣) تنقية ضوضاء، (٤) تفريغ صوت لنص."],
-      o: [[/(speech|voice ?over|tts|text|نص|تعليق|كلام)/, "text to speech voice over"], [/(music|song|موسيق|اغني)/, "make music"], [/(noise|clean|ضوضاء|تنقيه|تنظيف)/, "remove background noise"], [/(transcri|تفريغ|نص)/, "transcribe audio to text"]] },
-    { id: "writing", w: /^(writing|write|كتابه|كتابة)$/,
-      q: ["What do you want to write? (1) an article or blog, (2) a video script, (3) an email or ad copy, (4) a translation.", "عايز تكتب إيه؟ (١) مقال أو مدونة، (٢) سكريبت فيديو، (٣) إيميل أو إعلان، (٤) ترجمة."],
-      o: [[/(article|blog|essay|مقال|مدونه)/, "write an article blog"], [/(script|video|سكريبت|فيديو)/, "write a video script"], [/(email|ad|copy|marketing|ايميل|اعلان|تسويق)/, "write marketing copy email"], [/(translat|ترجم)/, "translate text"]] },
-    { id: "coding", w: /^(code|coding|program|programming|برمجه|كود)$/,
-      q: ["What do you need? (1) a coding assistant, (2) build an app from a prompt, (3) a website builder, (4) automate tasks.", "محتاج إيه؟ (١) مساعد أكواد، (٢) بناء تطبيق من وصف، (٣) بناء موقع، (٤) أتمتة مهام."],
-      o: [[/(assistant|help|مساعد|autocomplete|completion)/, "coding assistant"], [/(app|تطبيق)/, "build an app from a prompt"], [/(website|site|موقع)/, "build a website"], [/(automat|workflow|اتمت)/, "automate workflow"]] }
-  ];
-  var ORDN = [[/(^| )(1|١|first|1st|الاول|الاولي|واحد)( |$)/, 0], [/(^| )(2|٢|second|2nd|الثاني|الثانيه|التاني|التانيه|اتنين)( |$)/, 1], [/(^| )(3|٣|third|3rd|الثالث|الثالثه|التالت|التالته|تلاته)( |$)/, 2], [/(^| )(4|٤|fourth|4th|الرابع|الرابعه|اربعه)( |$)/, 3]];
-  var REC = [
-    { re: /(youtube|يوتيوب|tiktok|تيك توك|ريلز|reels|قناه|channel).{0,30}(start|from scratch|plan|steps|workflow|content|ابدا|خطوات|خطه|من الصفر|محتوي)|(start|ابدا|how (do i|to) (start|make|create|run)).{0,25}(youtube|channel|قناه|يوتيوب)/,
-      t: ["a YouTube video", "فيديو يوتيوب"], s: [["Script", "السكريبت", "write a video script"], ["Voiceover", "التعليق الصوتي", "text to speech voice over"], ["Video", "الفيديو", "create a video from text"], ["Captions and editing", "الترجمة والمونتاج", "subtitles captions"]] },
-    { re: /(podcast|بودكاست).{0,30}(start|plan|steps|workflow|ابدا|خطوات|خطه|من الصفر)|(start|ابدا|how (do i|to) (start|make|create)).{0,25}(podcast|بودكاست)/,
-      t: ["a podcast", "بودكاست"], s: [["Clean the audio", "تنقية الصوت", "remove background noise"], ["Transcribe", "التفريغ النصي", "transcribe audio to text"], ["Music and intro", "الموسيقى والمقدمة", "make music"], ["Cover art", "غلاف الحلقة", "generate an image"]] },
-    { re: /(brand|business|براند|مشروع|شركه|startup).{0,30}(start|plan|steps|identity|ابدا|خطوات|هويه)|(start|ابدا|how (do i|to) (start|build|create)).{0,25}(brand|business|براند|مشروع|شركه)/,
-      t: ["a new brand", "براند جديد"], s: [["Logo", "الشعار", "make a logo"], ["Visuals", "التصميمات", "generate an image"], ["Presentation", "العرض التقديمي", "presentation slides"], ["Marketing copy", "النص التسويقي", "write marketing copy email"]] },
-    { re: /(study|research|thesis|دراسه|بحث|رساله).{0,30}(start|plan|steps|workflow|ابدا|خطوات|خطه)|(start|ابدا|how (do i|to) (start|do|write)).{0,25}(research|thesis|paper|بحث|رساله)/,
-      t: ["a research project", "بحث علمي"], s: [["Find sources", "المصادر", "research papers"], ["Read PDFs", "قراءة الملفات", "research pdf"], ["Write", "الكتابة", "write an article blog"], ["Translate", "الترجمة", "translate text"]] },
-    { re: /(app|website|موقع|تطبيق).{0,30}(start|from scratch|plan|steps|ابدا|خطوات|من الصفر)|(start|ابدا|how (do i|to) (build|make|create)).{0,25}(app|website|موقع|تطبيق)/,
-      t: ["an app or website", "تطبيق أو موقع"], s: [["Build", "البناء", "build an app from a prompt"], ["Code help", "مساعد الأكواد", "coding assistant"], ["Design", "التصميم", "generate an image"], ["Automation", "الأتمتة", "automate workflow"]] }
-  ];
+  var DT = function () { return window.VYRO_DATA || { CHAT: [], DQ: [], ORDN: [], REC: [] }; };
   var BESTW = /(best|top|good|great|better|popular|احسن|افضل|الاحسن|الافضل|اشهر|مشهور|ممتاز)/, FREEW = /(\bfree\b|مجاني|مجانا|مجانيه|ببلاش)/;
   var FOLLOW = /^(more|show more|المزيد|كمان|تاني|اكتر|اعرض المزيد|free( ones)?|paid( ones)?|مجاني|مجانيه|مدفوع|ببلاش)$/;
   var STOP = new Set("a an the to of for in on and or with from my me i want need how can you do make create get find some please tool tools ai app is are be use عايز عايزه عاوز اعمل ازاي كيف اي في من علي على عن مع او و ممكن لو اداه ادوات برنامج استخدم الموقع موقع ابغي اريد".split(" "));
-  var domOf = function (N) { var tk = N.split(" "); for (var i = 0; i < DQ.length; i++) if (tk.some(function (w) { return DQ[i].w.test(w); })) return DQ[i]; return null; };
-  var onlyDomain = function (N) { var tk = N.split(" ").filter(function (w) { return w.length > 1 && !STOP.has(w); }); return tk.length > 0 && tk.every(function (w) { return DQ.some(function (d) { return d.w.test(w); }); }); };
+  var domOf = function (N) { var tk = N.split(" "); var Q = DT().DQ; for (var i = 0; i < Q.length; i++) if (tk.some(function (w) { return Q[i].w.test(w); })) return Q[i]; return null; };
+  var onlyDomain = function (N) { var tk = N.split(" ").filter(function (w) { return w.length > 1 && !STOP.has(w); }); return tk.length > 0 && tk.every(function (w) { return DT().DQ.some(function (d) { return d.w.test(w); }); }); };
   var ask = function (c, d) { pending = d; pendingAge = 0; return { text: c.ar() ? d.q[1] : d.q[0], tools: [] }; };
-  var optIdx = function (N) { for (var i = 0; i < ORDN.length; i++) if (ORDN[i][0].test(N)) return ORDN[i][1]; return -1; };
+  var optIdx = function (N) { var O = DT().ORDN; for (var i = 0; i < O.length; i++) if (O[i][0].test(N)) return O[i][1]; return -1; };
 
   window.VYRO_BRAIN = function (q, c, phase) {
     var N = c.nrm(q), T = c.T;
@@ -108,7 +64,7 @@
       return { text: pick([T("I didn't quite get that. Describe the task in a few words, like \"remove a photo background\" or \"write a video script\", and I'll find tools.", "مش متأكد إني فهمت. قولي المهمة في كلمتين، زي \"شيل خلفية صورة\" أو \"اكتب سكريبت فيديو\"، وأدوّرلك على أدوات."), T("Hmm, I couldn't match that. Try a task like \"create a video from text\", or ask for a step-by-step plan like \"how do I start a podcast\".", "ما لقيتش حاجة مطابقة. جرّب مهمة زي \"اعمل فيديو من نص\"، أو اطلب خطة زي \"ازاي ابدأ بودكاست\".")]), tools: [] };
     }
     var nw = N.split(" ").length;
-    if (nw <= 7) for (var i = 0; i < CHAT.length; i++) if (CHAT[i][0].test(N)) return { text: CHAT[i][1](c), tools: [] };
+    if (nw <= 7) for (var i = 0, CH = DT().CHAT; i < CH.length; i++) if (CH[i][0].test(N)) return { text: CH[i][1](c), tools: [] };
     if (FOLLOW.test(N)) return null;
 
     if (pending) {
@@ -146,10 +102,10 @@
       }
       if (one || /(^| )(what is|about|tell me|info|explain)( |$)/.test(N) || /(ايه|ما هو|عن|اشرح|عرفني|معلومات|بيعمل)/.test(N)) return detail(c, A);
     }
-    for (var k2 = 0; k2 < REC.length; k2++) if (REC[k2].re.test(N)) {
-      var rc = REC[k2], lines = [], cards = [], n = 0;
+    var RC = DT().REC; for (var k2 = 0; k2 < RC.length; k2++) if (RC[k2].re.test(N)) {
+      var rc = RC[k2], lines = [], cards = [], n = 0;
       rc.s.forEach(function (s) { var r = c.rank(s[2]).slice(0, 2); if (!r.length) return; n++; lines.push(n + ") " + (c.ar() ? s[1] : s[0]) + ": " + r.map(function (t) { return tag(c, t); }).join(c.ar() ? " أو " : " or ")); if (cards.indexOf(r[0]) < 0) cards.push(r[0]); });
-      if (lines.length) { setList(c, cards); return { text: T("Here's a simple plan for " + rc.t[0] + ":\n", "دي خطة بسيطة لـ" + rc.t[1] + ":\n") + lines.join("\n") + T("\nThe cards show the top pick for each step.", "\nالكروت بتعرض أفضل ترشيح لكل خطوة."), tools: cards.slice(0, 4) }; }
+      if (lines.length) { setList(c, cards); return { text: T("Here's a simple plan for " + rc.t[0] + ":\n", "دي خطة بسيطة لعمل " + rc.t[1] + ":\n") + lines.join("\n") + T("\nThe cards show the top pick for each step.", "\nالكروت بتعرض أفضل ترشيح لكل خطوة."), tools: cards.slice(0, 4) }; }
     }
     var cleaned = N.replace(new RegExp(BESTW.source, "g"), " ").replace(new RegExp(FREEW.source, "g"), " ").replace(/\s+/g, " ").trim();
     var hasBest = BESTW.test(N), wantsFree = FREEW.test(N) && !/(mean|معني|يعني|freemium|unverified)/.test(N);
