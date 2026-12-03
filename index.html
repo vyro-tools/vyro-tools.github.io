@@ -9,7 +9,17 @@
 <form class="searchbox" id="searchForm"><input id="searchInput" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="Search (e.g. make a video from text)" aria-label="Search AI tools"><button type="submit" id="searchBtn">↗ Search</button></form></section>
 <section class="finder" id="finder"><h2 id="finderTitle">✨ AI Finder</h2><p id="finderSub">Tell VYRO what you want to do — discover tools that fit your goal.</p><form class="finderbox" id="finderForm"><input id="finderInput" type="search" placeholder="e.g. create a video from text, remove background, write a script" autocomplete="off"><button type="submit" id="finderBtn">Find tools</button></form><div class="finder-examples" id="finderExamples"></div><div class="finder-note" id="finderNote">Prototype: task-aware ranking prioritizes relevant tool descriptions and reduces unrelated categories.</div></section>
 <div class="section-title"><h2 id="catTitle">Explore Categories</h2><small id="catHint">Pick what you want to create</small></div>
-<div class="categories" id="categories"></div><div class="chips" id="chips"></div>
+<div class="categories" id="categories"></div><div class="chips" id="chips"></div><div class="section-title">
+  <h2>Compare AI Tools</h2>
+  <small>Choose your goal, budget, and experience</small>
+</div>
+
+<div class="categories">
+  <a class="cat" href="compare.html" style="text-decoration:none;">
+    <strong>⚖️ Compare AI Tools</strong><br>
+    <span style="color:#aab4d1;">Find the best tool for your goal and budget</span>
+  </a>
+</div>
 <div class="section-title"><h2 id="toolsTitle">Explore AI Tools</h2><small id="count"></small></div>
 <div class="tools" id="tools"></div><button class="more" id="moreBtn" hidden></button>
 <div class="footer" id="footer">Tool details and free-plan availability may change. Verify on each tool’s official website.</div>
