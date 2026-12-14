@@ -1,14 +1,14 @@
-/* VYRO Assistant - chat widget. Works without a server. Set AI_URL later to use an AI backend. */
+/* VYRO Assistant - chat widget. Uses an AI backend (Cloudflare Worker) when AI_URL is set, and falls back to local answers. */
 (function () {
-  var AI_URL = "";
-  var KEY = "sb_publishable_3-UXEREhL_p90z6FOmUCig_vRpSpCyr";
+  var AI_URL = "https://vyro-chat.mahamadnabilelgarawy.workers.dev";
   var lang = null;
   var ar = function () { return lang ? lang === "ar" : (typeof arabic !== "undefined" && arabic); };
   var setLang = function (q) { if (/[\u0600-\u06FF]/.test(q)) lang = "ar"; else if (/[A-Za-z]/.test(q)) lang = "en"; };
   var T = function (en, a) { return ar() ? a : en; };
   var nrm = function (v) { return (typeof norm === "function") ? norm(v) : String(v || "").toLowerCase(); };
-  var last = { list: [], shown: 0 }, history = [];
-  try { var bs = document.createElement("script"); bs.src = "chat-brain.js?v=1"; bs.async = true; document.head.appendChild(bs); } catch (e) {}
+  var last = { list: [], shown: 0 }, history = [], busy = false;
+  try { var bs = document.createElement("script"); bs.src = "chat-brain.js?v=2"; bs.async = true; document.head.appendChild(bs); } catch (e) {}
+  try { var ss = document.createElement("script"); ss.src = "chat-skin.js?v=3"; ss.async = true; document.head.appendChild(ss); } catch (e) {}
   function ext(q, phase) { try { return window.VYRO_BRAIN ? window.VYRO_BRAIN(q, { T: T, ar: ar, nrm: nrm, rank: rank, last: last }, phase) : null; } catch (e) { return null; } }
 
   
@@ -39,7 +39,7 @@ var css = ".vc-btn{position:fixed;inset-inline-end:18px;bottom:calc(18px + env(s
     h1.textContent = "✨ " + T("VYRO Assistant", "مساعد VYRO"); sm.textContent = T("Beta · suggests tools from the directory", "تجريبي · يرشّح أدوات من الدليل");
     inp.placeholder = T("Ask about a tool or the site…", "اسأل عن أداة أو عن الموقع…"); send.textContent = T("Send", "إرسال");
     btn.setAttribute("aria-label", T("Open assistant", "افتح المساعد")); x.setAttribute("aria-label", T("Close", "إغلاق"));
-    note.textContent = T("Don't share personal data. Voice uses your browser's speech service. Verify prices on each tool's site.", "لا تكتب بيانات شخصية. الصوت بيستخدم خدمة التعرف على الكلام في المتصفح. راجع الأسعار على موقع كل أداة.");
+    note.textContent = T("Don't share personal data. Messages are processed by an external AI service. Voice uses your browser's speech service. Verify prices on each tool's site.", "لا تكتب بيانات شخصية. الرسائل بتتعالج بخدمة ذكاء اصطناعي خارجية. الصوت بيستخدم خدمة التعرف على الكلام في المتصفح. راجع الأسعار على موقع كل أداة.");
     mic.setAttribute("aria-label", T("Speak", "تكلّم")); vl.setAttribute("aria-label", T("Voice language", "لغة الصوت"));
     var ex = ar() ? ["شيل خلفية صورة", "اعمل فيديو من نص", "حوّل النص لصوت", "ازاي استخدم الموقع؟"] : ["Remove image background", "Create a video from text", "Realistic voice", "How do I use this site?"];
     chips.textContent = ""; ex.forEach(function (q) { var b = document.createElement("button"); b.type = "button"; b.textContent = q; b.onclick = function () { ask(q); }; chips.appendChild(b); });
@@ -65,7 +65,7 @@ var css = ".vc-btn{position:fixed;inset-inline-end:18px;bottom:calc(18px + env(s
     return r.filter(function (a) { return a.s >= top * 0.5; }).map(function (a) { return a.t; });
   }
   var FAQ = [
-    [/^(hi|hello|hey|hola|مرحبا|اهلا|سلام|السلام|هاي|صباح|مساء)/, function () { return T("Hi! Tell me what you want to do (for example: remove a photo background) and I'll suggest tools.", "أهلاً! قولي عايز تعمل إيه (مثلاً: شيل خلفية صورة) وأرشحلك أدوات."); }],
+    [/^((hi|hello|hey|hola)\b|مرحبا|اهلا|سلام|السلام|هاي|صباح|مساء)/, function () { return T("Hi! Tell me what you want to do (for example: remove a photo background) and I'll suggest tools.", "أهلاً! قولي عايز تعمل إيه (مثلاً: شيل خلفية صورة) وأرشحلك أدوات."); }],
     [/(thank|thx|شكرا|تسلم|مشكور)/, function () { return T("You're welcome! Ask anytime.", "العفو! اسأل في أي وقت."); }],
     [/(what is vyro|about vyro|about the site|vyro ايه|ايه هو vyro|ما هو|ايه الموقع|عن الموقع|تعريف)/, function () { return T("VYRO is a directory of AI tools. Search, filter by category or plan, and open each tool's official website.", "VYRO دليل لأدوات الذكاء الاصطناعي. ابحث، وفلتر بالتصنيف أو الخطة، وافتح الموقع الرسمي لكل أداة."); }],
     [/(how.*(use|work|search)|ازاي.*(استخدم|ابحث|اشتغل)|طريقه (الاستخدام|استخدام)|كيف استخدم|استخدام الموقع)/, function () { return T("1) Type what you want in the search box or the AI Finder. 2) Pick a category or plan chip to narrow results. 3) Tap Open Tool to visit the official site. The language button switches Arabic/English.", "١) اكتب اللي عايزه في البحث أو الـ AI Finder. ٢) اختار تصنيف أو خطة لتضييق النتائج. ٣) اضغط فتح الأداة لزيارة موقعها الرسمي. وزر اللغة بيبدّل عربي/إنجليزي."); }],
@@ -82,7 +82,29 @@ var css = ".vc-btn{position:fixed;inset-inline-end:18px;bottom:calc(18px + env(s
     if (n.split(" ").length <= 4 && /(paid|مدفوع)/.test(n)) { var p = l.filter(function (t) { return t.status === "paid"; }).slice(0, 4); return { text: p.length ? T("Paid options:", "الخيارات المدفوعة:") : T("None of these are marked paid.", "مفيش حاجة منهم معلّمة مدفوع."), tools: p }; }
     return null;
   }
+
+  // Serious distress: always a careful fixed reply, never jokes, never sent to the AI.
+  var DISTRESS = /(kill myself|suicid|want to die|end my life|hurt myself|self.?harm|don'?t want to live)|(انتحار|انتحر|هنتحر|اقتل نفسي|هقتل نفسي|مش عايز اعيش|مش عاوز اعيش|اذي نفسي|ايذاء نفسي|اجرح نفسي)|((عايز|عاوز|نفسي|ناوي|ابغي|ابي|اريد).{0,12}(اموت|اخلص من حياتي|انهي حياتي))/;
+  function isDistress(q) { return DISTRESS.test(nrm(q)) || DISTRESS.test(String(q).toLowerCase()); }
+  function distressReply() {
+    return { text: T(
+      "I'm really sorry you're going through this, and I'm glad you said it. If you might act on these thoughts or you're in danger right now, please call your local emergency number or a crisis line in your country, or go to someone near you right away. Please don't stay alone with this: tell someone you trust today. I'm only an assistant for finding AI tools, so I can't give you the support a real person can, but if you want to tell me what's happening, I'm listening.",
+      "آسف جداً إنك بتمر بده، وحلو إنك قلته. لو ممكن تنفذ الأفكار دي أو إنت في خطر دلوقتي، كلّم الطوارئ في بلدك أو خط مساعدة نفسية فوراً، أو روح لأي حد قريب منك. ما تفضلش لوحدك مع ده؛ قول لحد بتثق فيه النهارده. أنا مجرد مساعد لأدوات الذكاء الاصطناعي ومقدرش أدّيك الدعم اللي بيقدر يديه شخص حقيقي، لكن لو حابب تحكي اللي بيحصل أنا بسمعك."), tools: [] };
+  }
+  // Short site questions get exact answers (no AI call, no quota).
+  function quickFaq(q) {
+    var n = nrm(q), raw = String(q).toLowerCase(), words = n.split(" ").filter(Boolean).length;
+    if (words > 5) return null;
+    for (var i = 0; i < FAQ.length; i++) {
+      if (i < 2 && words > 2) continue;
+      if (FAQ[i][0].test(n) || FAQ[i][0].test(raw)) return { text: FAQ[i][1](), tools: [] };
+    }
+    return null;
+  }
+
 function localAnswer(q) {
+  if (isDistress(q)) return distressReply();
+
   var e1 = ext(q, "pre");
   if (e1) return e1;
 
@@ -91,6 +113,7 @@ function localAnswer(q) {
 
   var n = nrm(q);
   var raw = q.toLowerCase();
+  var wc = n.split(" ").filter(Boolean).length;
 
   // ردود متنوعة وطبيعية
   function pick(arr) {
@@ -101,8 +124,16 @@ function localAnswer(q) {
     return { text: text, tools: [] };
   }
 
+  // الأسئلة الخاصة بالموقع
+  for (var i = 0; i < FAQ.length; i++) {
+    if (i < 2 && wc > 2) continue;
+    if (FAQ[i][0].test(n) || FAQ[i][0].test(raw)) {
+      return { text: FAQ[i][1](), tools: [] };
+    }
+  }
+
   // التحيات
-  if (/^(hi|hello|hey|hola|مرحبا|اهلا|أهلا|السلام|سلام|هاي|صباح|مساء)/i.test(raw)) {
+  if (wc <= 3 && /^((hi|hello|hey|hola)\b|مرحبا|اهلا|أهلا|السلام|سلام|هاي|صباح|مساء)/i.test(raw)) {
     return reply(pick([
       "يا أهلااا 😄 نورت VYRO! عامل إيه النهارده؟",
       "أهلا بيك يا صاحبي ❤️ أخبارك إيه؟",
@@ -140,7 +171,7 @@ function localAnswer(q) {
   }
 
   // الشكر
-  if (/(thank|thx|شكرا|شكرًا|تسلم|مشكور|حبيبي|حبيبى)/i.test(n)) {
+  if (wc <= 4 && /(thank|thx|شكرا|شكرًا|تسلم|مشكور)/i.test(n)) {
     return reply(pick([
       "حبيبي ❤️ ده أنا هنا علشانك!",
       "ولا يهمك يا صاحبي، تحت أمرك 😄",
@@ -176,7 +207,7 @@ function localAnswer(q) {
   }
 
   // متابعة الكلام
-  if (/^(طب|طيب|وبعدين|كمل|كمّل|ليه|ازاي|إزاي|بجد|فعلا|فعلاً)/i.test(n)) {
+  if (wc <= 3 && /^(طب|طيب|وبعدين|كمل|كمّل|ليه|ازاي|إزاي|بجد|فعلا|فعلاً)/i.test(n)) {
     var prev = history.length > 1 ? history[history.length - 2].content : "";
     if (/(زهقان|ملل)/i.test(prev)) {
       return reply("طب عندي اقتراح 😄 نلعب لعبة أسئلة سريعة، ولا أقولك 3 حاجات غريبة يمكن واحدة تعجبك؟");
@@ -186,13 +217,6 @@ function localAnswer(q) {
       "أنا معاك، وضّحلي بس النقطة دي أكتر علشان أظبطلك الكلام 😄",
       "طب تعالى نفكر فيها سوا.. تقصد إيه بالظبط؟"
     ]));
-  }
-
-  // الأسئلة الخاصة بالموقع
-  for (var i = 0; i < FAQ.length; i++) {
-    if (FAQ[i][0].test(n) || FAQ[i][0].test(raw)) {
-      return { text: FAQ[i][1](), tools: [] };
-    }
   }
 
   // البحث عن أدوات الذكاء الاصطناعي
@@ -221,31 +245,56 @@ function localAnswer(q) {
     "مش عايز أفتي عليك 😅 وضّحلي قصدك وأنا معاك."
   ]));
     }
-  
+
+  function toolBrief(t) {
+    return { name: t.name, category: t.category, status: t.status, desc: (ar() ? (t.desc_ar || t.desc_en) : (t.desc_en || t.desc_ar)) || "" };
+  }
   function aiAnswer(q) {
-    var msgs = history.slice(-7).concat([{ role: "user", content: q }]);
-    return fetch(AI_URL, { method: "POST", headers: { "Content-Type": "application/json", apikey: KEY }, body: JSON.stringify({ lang: ar() ? "ar" : "en", messages: msgs }) })
-      .then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { if (!j.reply) throw 0; return { text: j.reply, tools: [] }; });
+    var cands = rank(q);
+    if (!cands.length && last.list.length) cands = last.list;
+    cands = cands.slice(0, 6);
+    var msgs = history.slice(-6).map(function (m) { return { role: m.role, content: String(m.content || "").slice(0, 400) }; });
+    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    return fetch(AI_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: ctrl ? ctrl.signal : undefined,
+      body: JSON.stringify({ lang: ar() ? "ar" : "en", messages: msgs, candidates: cands.map(toolBrief) })
+    }).then(function (r) {
+      clearTimeout(timer);
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }).then(function (j) {
+      if (!j || !j.reply) throw new Error("empty reply");
+      var names = (j.tools || []).map(function (n) { return String(n).toLowerCase(); });
+      var picked = cands.filter(function (t) { return names.indexOf(String(t.name).toLowerCase()) >= 0; }).slice(0, 3);
+      var rest = cands.filter(function (t) { return picked.indexOf(t) < 0; });
+      last.list = picked.concat(rest); last.shown = picked.length;
+      return { text: j.reply, tools: picked };
+    }, function (e) { clearTimeout(timer); throw e; });
   }
   function ask(q) {
-    q = String(q || "").trim().slice(0, 200); if (!q) return;
+    q = String(q || "").trim().slice(0, 200); if (!q || busy) return;
     setLang(q); labels();
     bubble("me", q); inp.value = ""; history.push({ role: "user", content: q });
     var done = function (res) {
       var b = bubble("bot", res.text); cards(b, res.tools || []); history.push({ role: "assistant", content: res.text });
       if (window.speechSynthesis) { var sp = document.createElement("button"); sp.type = "button"; sp.className = "vc-say"; sp.textContent = "🔊 " + T("Listen", "استمع"); sp.onclick = function () { sayIt(res.text + ". " + (res.tools || []).map(function (t) { return t.name; }).join(", ")); }; b.appendChild(sp); }
     };
-    if (AI_URL) {
-  aiAnswer(q).then(done, function (e) {
-    console.error("VYRO AI ERROR:", e);
-    done({
-      text: "تعذر الاتصال بالذكاء الاصطناعي. محتاجين نراجع الاتصال بـ Supabase.",
-      tools: []
+    if (isDistress(q)) { done(distressReply()); return; }
+    if (!AI_URL) { done(localAnswer(q)); return; }
+    var quick = filterPrev(q) || quickFaq(q);
+    if (quick) { done(quick); return; }
+    busy = true;
+    var wait = bubble("bot", T("Thinking…", "بفكر…"));
+    var finish = function (res) { busy = false; if (wait.parentNode) wait.parentNode.removeChild(wait); done(res); };
+    aiAnswer(q).then(null, function (e) {
+      if (window.console) console.warn("VYRO AI fallback:", e && e.message ? e.message : e);
+      return localAnswer(q);
+    }).then(finish, function () {
+      finish({ text: T("Something went wrong. Please try again.", "حصلت مشكلة. جرّب تاني."), tools: [] });
     });
-  });
-} else {
-  done(localAnswer(q));
-}
   }
   function stopRec() { try { if (rec) rec.stop(); } catch (e) {} }
   vl.onclick = function () { vlang = vlang === "ar-EG" ? "en-US" : "ar-EG"; vl.textContent = vlang === "ar-EG" ? "ع" : "EN"; };
