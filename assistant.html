@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#090d20">
+<title>VYRO Assistant</title>
+<style>
+:root{--panel:#111a35;--line:#29375e;--white:#f4f6ff;--muted:#aab4d1}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#121c3a 0,#080b1b 55%);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+.app{display:flex;height:100dvh}
+.side{width:300px;max-width:84vw;background:#0b1128;border-inline-end:1px solid #263152;display:flex;flex-direction:column;position:fixed;inset-block:0;inset-inline-start:0;transform:translateX(-105%);transition:transform .25s;z-index:20}
+[dir=rtl] .side{transform:translateX(105%)}
+.app.open .side{transform:none}
+.scrim{display:none;position:fixed;inset:0;background:#000a;z-index:15}.app.open .scrim{display:block}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+@media(min-width:900px){.side{position:static;transform:none!important}.scrim{display:none!important}.menu{display:none}}
+.sh{padding:16px 14px 8px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:3px;font-size:20px;color:var(--white);text-decoration:none;margin-bottom:12px}
+.brand i{font-style:normal;font-size:30px;background:linear-gradient(135deg,#9b48ff,#27c9ed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sh input{width:100%;background:#101d36;border:1px solid #2c3d68;border-radius:14px;color:#fff;padding:11px 14px;font-size:15px;outline:none}
+.nav{padding:6px 8px}
+.ni{display:flex;align-items:center;gap:12px;width:100%;background:transparent;border:0;color:var(--white);font:inherit;font-size:16px;padding:12px 10px;border-radius:12px;cursor:pointer;text-decoration:none;text-align:start}
+.ni:hover,.ni.on{background:#16224a}.ni em{font-style:normal;width:24px;text-align:center}
+.cl{padding:0 10px 6px;display:flex;flex-direction:column}
+.cl button{background:transparent;border:0;color:#c6cfea;text-align:start;padding:8px 14px;border-radius:10px;cursor:pointer;font:inherit;font-size:14px}
+.cl button:hover{background:#16224a}
+.rh{color:var(--muted);font-size:13px;padding:14px 18px 6px}
+.recent{flex:1;overflow-y:auto;padding:0 8px}
+.row{display:flex;align-items:center;border-radius:12px}.row.on,.row:hover{background:#16224a}
+.row .t{flex:1;min-width:0;background:transparent;border:0;color:var(--white);font:inherit;font-size:15px;text-align:start;padding:11px 10px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .x{background:transparent;border:0;color:var(--muted);font-size:18px;padding:6px 10px;cursor:pointer}
+.rn{color:var(--muted);font-size:14px;padding:10px}
+.sf{padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #263152}
+.new{width:100%;border:0;border-radius:999px;background:linear-gradient(120deg,#8744f9,#12bfe5);color:#fff;font:700 16px system-ui,sans-serif;padding:14px;cursor:pointer}
+.top{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #263152;background:#080b1bf2}
+.top b{font-size:17px;flex:1}
+.menu,.lg{background:transparent;border:1px solid var(--line);color:var(--white);border-radius:12px;padding:8px 12px;font-size:16px;cursor:pointer}
+.view{flex:1;overflow-y:auto;padding:16px 14px}
+.log{display:flex;flex-direction:column;gap:12px;max-width:760px;margin:auto}
+.m{max-width:92%;padding:12px 14px;border-radius:18px;line-height:1.7;font-size:15px;overflow-wrap:anywhere;white-space:pre-wrap}
+.m.me{align-self:flex-end;background:linear-gradient(135deg,#744cff,#286cdb)}
+.m.bot{align-self:flex-start;background:linear-gradient(135deg,#1d3155,#172440);border:1px solid #4a79a955;color:#e8f4ff}
+.fb{display:block;margin-top:8px;color:#8ca9d0;font-size:11px}
+.card{background:#111a35;border:1px solid #2c4170;border-radius:14px;padding:12px;margin-top:10px;white-space:normal}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card p{margin:6px 0 10px;color:#cbdaf1;font-size:13px;line-height:1.6}.card span{color:#a9c9ec;font-size:13px}
+.card a{display:inline-block;color:#fff;background:linear-gradient(120deg,#6545d9,#087eaf);border-radius:12px;padding:8px 14px;text-decoration:none;font-size:13px}
+.star{background:transparent;border:0;color:var(--muted);font-size:22px;cursor:pointer;line-height:1}.star.on{color:#ffd166}
+.empty{text-align:center;max-width:560px;margin:8vh auto 0}
+.empty h2{font-size:26px;margin:0 0 8px}.empty p{color:var(--muted);margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips button{background:#172548;color:#c8d4f1;border:1px solid #344872;border-radius:30px;padding:9px 14px;font-size:14px;cursor:pointer}
+.favs{display:grid;gap:12px;max-width:760px;margin:auto;color:var(--muted)}
+.form{display:flex;gap:8px;padding:12px 14px 4px;max-width:788px;width:100%;margin:auto}
+.form input{flex:1;min-width:0;background:#101d36;color:#fff;border:1px solid #5275a9;border-radius:15px;padding:13px;font-size:16px;outline:none}
+.form input:focus{border-color:#20c9f3}
+.form button{border:0;border-radius:14px;background:linear-gradient(120deg,#754bff,#08bfe8);color:#fff;font-weight:700;padding:0 18px;cursor:pointer}
+.note{color:#7f91b6;font-size:11px;text-align:center;padding:2px 14px calc(10px + env(safe-area-inset-bottom))}
+:focus-visible{outline:2px solid #19c7e9;outline-offset:2px}
+</style></head><body>
+<div class="app" id="app">
+<div class="scrim" id="scrim"></div>
+<aside class="side" id="side">
+ <div class="sh"><a class="brand" href="index.html">VYRO <i>V</i></a><input id="q" type="search" autocomplete="off"></div>
+ <nav class="nav">
+  <a class="ni" href="index.html"><em>🧭</em><span data-i="explore"></span></a>
+  <button class="ni" id="navCats" type="button"><em>🗂️</em><span data-i="cats"></span></button>
+  <div class="cl" id="catList" hidden></div>
+  <a class="ni" href="compare.html"><em>⚖️</em><span data-i="compare"></span></a>
+  <button class="ni" id="navFavs" type="button"><em>⭐</em><span data-i="favs"></span></button>
+ </nav>
+ <div class="rh" data-i="recent"></div>
+ <div class="recent" id="recent"></div>
+ <div class="sf"><button class="new" id="newChat" type="button">✎ <span data-i="new"></span></button></div>
+</aside>
+<main class="main">
+ <header class="top"><button class="menu" id="menu" type="button">☰</button><b data-i="title"></b><button class="lg" id="lang" type="button"></button></header>
+ <section class="view" id="chatView"><div class="log" id="log"></div><div class="empty" id="empty"><h2 data-i="hello"></h2><p data-i="sub"></p><div class="chips" id="chips"></div></div></section>
+ <section class="view" id="favView" hidden><div class="favs" id="favList"></div></section>
+ <form class="form" id="form"><input id="inp" maxlength="200" autocomplete="off"><button id="send" type="submit"></button></form>
+ <div class="note" id="note"></div>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var SUPA_URL = "https://znysymqmjxpmcxfqpmqp.supabase.co", SUPA_KEY = "sb_publishable_3-UXEREhL_p90z6FOmUCig_vRpSpCyr";
+  var AI_URL = "https://vyro-chat.mahamadnabilelgarawy.workers.dev";
+  var $ = function (id) { return document.getElementById(id); };
+  var S = {
+    en: { title: "VYRO Assistant", search: "Search chats", explore: "Explore tools", cats: "Categories", compare: "Compare tools", favs: "Favorites", recent: "Recent chats", "new": "New chat", ph: "Ask about an AI tool…", send: "Send", hello: "What do you want to do?", sub: "Describe a task and I'll suggest tools from the directory.", note: "Chats are saved only on this device. Messages are processed by an external AI service. Don't share personal data. Verify prices on each tool's site.", nofav: "No favorites yet. Tap ☆ on a tool.", nochats: "No chats yet", think: "Thinking…", open: "Open ↗", quick: "Quick answer (AI unavailable) · ", none: "I couldn't find a close match. Try describing the task differently.", found: "Here are tools that may fit:", lg: "العربية", ex: ["Create a video from text", "Remove image background", "Realistic voice from text", "Write a YouTube script"] },
+    ar: { title: "مساعد VYRO", search: "ابحث في المحادثات", explore: "استكشاف الأدوات", cats: "الفئات", compare: "مقارنة الأدوات", favs: "المفضلة", recent: "المحادثات الأخيرة", "new": "محادثة جديدة", ph: "اسأل عن أداة ذكاء اصطناعي…", send: "إرسال", hello: "عايز تعمل إيه؟", sub: "وصف المهمة وأنا أرشحلك أدوات من الدليل.", note: "المحادثات محفوظة على جهازك بس. الرسائل بتتعالج بخدمة ذكاء اصطناعي خارجية. ما تكتبش بيانات شخصية. راجع الأسعار على موقع كل أداة.", nofav: "مفيش مفضلة لسه. دوس ☆ على أي أداة.", nochats: "مفيش محادثات لسه", think: "بفكر…", open: "فتح ↗", quick: "رد سريع (الذكاء الاصطناعي مش متاح) · ", none: "ما لقيتش أداة قريبة. جرّب توصف المهمة بشكل تاني.", found: "لقيتلك أدوات ممكن تناسب طلبك:", lg: "English", ex: ["اعمل فيديو من نص", "شيل خلفية صورة", "حوّل النص لصوت", "اكتب سكريبت يوتيوب"] }
+  };
+  var CATAR = { "Video": "فيديو", "Image & Design": "الصورة والتصميم", "Audio & Voice": "الصوت", "Voice": "الصوت", "Writing": "الكتابة", "Chat & Research": "الدردشة والبحث", "Research": "البحث", "Editing & Productivity": "التحرير والإنتاجية", "Productivity": "الإنتاجية", "Coding": "البرمجة", "Other": "أخرى" };
+  var SE = { free: "FREE", freemium: "FREEMIUM", paid: "PAID", trial: "TRIAL", unverified: "UNVERIFIED" };
+  var SA = { free: "مجاني", freemium: "مجاني بحدود / مدفوع", paid: "مدفوع", trial: "تجربة مجانية", unverified: "غير مؤكد" };
+  var AL = { "فيديو": "video", "فيديوهات": "video", "فديو": "video", "صور": "image design", "صوره": "image design", "تصميم": "design image", "صوت": "voice audio", "كتابه": "writing", "برمجه": "coding code", "بحث": "research", "مونتاج": "edit video", "ترجمه": "translat subtitle" };
+  var STOP = new Set("a an the to of for in on and or with from my me i want need how can you do make create get find tool tools ai app is are عايز عايزه عاوز اعمل ازاي كيف اي في من علي على عن مع او و ممكن اداه ادوات برنامج".split(" "));
+  var DISTRESS = /(kill myself|suicid|want to die|end my life|hurt myself|self.?harm|don'?t want to live)|(انتحار|انتحر|هنتحر|اقتل نفسي|هقتل نفسي|مش عايز اعيش|مش عاوز اعيش|اذي نفسي|ايذاء نفسي|اجرح نفسي)|((عايز|عاوز|نفسي|ناوي|ابغي|ابي|اريد).{0,12}(اموت|اخلص من حياتي|انهي حياتي))/;
+
+  function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  var lang = load("vyro_lang", null) || (/^ar/i.test(navigator.language || "") ? "ar" : "en");
+  var tools = [], convs = load("vyro_convs_v1", []), cur = null, favs = load("vyro_favs_v1", []), busy = false;
+  if (!Array.isArray(convs)) convs = []; if (!Array.isArray(favs)) favs = [];
+  var str = function (k) { return S[lang][k]; };
+  function nrm(v) { return String(v || "").toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim(); }
+  function isAr(q) { return /[\u0600-\u06FF]/.test(q); }
+  function catLabel(c) { return lang === "ar" ? (CATAR[c] || c) : c; }
+  function byUrl(u) { for (var i = 0; i < tools.length; i++) if (tools[i].url === u) return tools[i]; return null; }
+
+  function rank(q) {
+    var ws = nrm(q).split(" ").filter(function (w) { return w.length > 1 && !STOP.has(w); }), ex = [];
+    ws.forEach(function (w) { ex.push(w); if (AL[w]) AL[w].split(" ").forEach(function (a) { ex.push(a); }); });
+    if (!ex.length) return [];
+    return tools.map(function (t) {
+      var nm = nrm(t.name), ky = nrm(t.keywords), ct = nrm(t.category), ds = nrm((t.desc_en || "") + " " + (t.desc_ar || "")), s = 0;
+      ex.forEach(function (w) { if (nm.indexOf(w) >= 0) s += 9; if (ky.indexOf(w) >= 0) s += 6; if (ct.indexOf(w) >= 0) s += 3; if (ds.indexOf(w) >= 0) s += 3; });
+      if (s > 0) s += t.status === "free" ? 2 : t.status === "freemium" ? 1 : 0;
+      return { t: t, s: s };
+    }).filter(function (a) { return a.s > 0; }).sort(function (a, b) { return b.s - a.s || a.t.name.localeCompare(b.t.name); }).slice(0, 6).map(function (a) { return a.t; });
+  }
+
+  function persist() { convs = convs.slice(0, 30); convs.forEach(function (c) { c.msgs = c.msgs.slice(-40); }); save("vyro_convs_v1", convs); }
+  function curConv() { for (var i = 0; i < convs.length; i++) if (convs[i].id === cur) return convs[i]; return null; }
+  function toggleFav(u) { var i = favs.indexOf(u); if (i >= 0) favs.splice(i, 1); else favs.push(u); save("vyro_favs_v1", favs); }
+  function view(n) { $("chatView").hidden = n !== "chat"; $("favView").hidden = n !== "fav"; $("app").classList.remove("open"); }
+
+  function card(t) {
+    var c = document.createElement("div"); c.className = "card";
+    var h = document.createElement("div"); h.className = "ch";
+    var b = document.createElement("b"); b.textContent = t.name;
+    var star = document.createElement("button"); star.type = "button"; star.className = "star"; star.setAttribute("aria-label", str("favs"));
+    var paint = function () { var on = favs.indexOf(t.url) >= 0; star.textContent = on ? "★" : "☆"; star.classList.toggle("on", on); };
+    star.onclick = function () { toggleFav(t.url); paint(); if (!$("favView").hidden) showFavs(); };
+    paint(); h.appendChild(b); h.appendChild(star);
+    var s = document.createElement("span"); s.textContent = catLabel(t.category) + " · " + ((lang === "ar" ? SA : SE)[t.status] || "");
+    var p = document.createElement("p"); p.textContent = (lang === "ar" ? (t.desc_ar || t.desc_en) : (t.desc_en || t.desc_ar)) || "";
+    var a = document.createElement("a"); a.textContent = str("open"); a.target = "_blank"; a.rel = "noopener noreferrer"; a.href = /^https?:\/\//i.test(t.url) ? t.url : "#";
+    c.appendChild(h); c.appendChild(s); c.appendChild(p); c.appendChild(a); return c;
+  }
+  function addBubble(r, text, tl, fb) {
+    var b = document.createElement("div"); b.className = "m " + (r === "u" ? "me" : "bot"); b.textContent = text;
+    (tl || []).forEach(function (u) { var t = byUrl(u); if (t) b.appendChild(card(t)); });
+    if (fb) { var n = document.createElement("small"); n.className = "fb"; n.textContent = str("quick") + fb; b.appendChild(n); }
+    $("log").appendChild(b); $("chatView").scrollTop = $("chatView").scrollHeight; return b;
+  }
+  function renderLog() {
+    $("log").textContent = ""; var c = curConv(), m = c ? c.msgs : [];
+    $("empty").hidden = m.length > 0; m.forEach(function (x) { addBubble(x.r, x.t, x.tl, x.fb); });
+  }
+  function push(r, t, tl, fb) {
+    var c = curConv(); c.msgs.push({ r: r, t: t, tl: tl || [], fb: fb || "" }); persist(); addBubble(r, t, tl, fb); $("empty").hidden = true; renderRecent();
+  }
+  function renderRecent() {
+    var f = nrm($("q").value), box = $("recent"); box.textContent = "";
+    var l = convs.filter(function (c) { return c.title && (!f || nrm(c.title + " " + c.msgs.map(function (m) { return m.t; }).join(" ")).indexOf(f) >= 0); });
+    if (!l.length) { var e = document.createElement("div"); e.className = "rn"; e.textContent = str("nochats"); box.appendChild(e); return; }
+    l.forEach(function (c) {
+      var row = document.createElement("div"); row.className = "row" + (c.id === cur ? " on" : "");
+      var t = document.createElement("button"); t.type = "button"; t.className = "t"; t.textContent = c.title;
+      t.onclick = function () { cur = c.id; view("chat"); renderLog(); renderRecent(); };
+      var x = document.createElement("button"); x.type = "button"; x.className = "x"; x.textContent = "×"; x.setAttribute("aria-label", "×");
+      x.onclick = function () { convs = convs.filter(function (z) { return z !== c; }); if (cur === c.id) cur = null; persist(); renderLog(); renderRecent(); };
+      row.appendChild(t); row.appendChild(x); box.appendChild(row);
+    });
+  }
+  function showFavs() {
+    view("fav"); var box = $("favList"); box.textContent = "";
+    var l = favs.map(byUrl).filter(Boolean);
+    if (!l.length) { box.textContent = str("nofav"); return; }
+    l.forEach(function (t) { box.appendChild(card(t)); });
+  }
+  function renderCats() {
+    var box = $("catList"); box.textContent = "";
+    var cs = {}; tools.forEach(function (t) { if (t.category) cs[t.category] = 1; });
+    Object.keys(cs).sort().forEach(function (c) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = catLabel(c);
+      b.onclick = function () { ask(lang === "ar" ? "أدوات " + catLabel(c) : catLabel(c) + " tools"); };
+      box.appendChild(b);
+    });
+  }
+  function applyLang() {
+    document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i]"), function (el) { el.textContent = str(el.getAttribute("data-i")); });
+    $("q").placeholder = str("search"); $("inp").placeholder = str("ph"); $("send").textContent = str("send"); $("note").textContent = str("note"); $("lang").textContent = str("lg");
+    var ch = $("chips"); ch.textContent = "";
+    str("ex").forEach(function (q) { var b = document.createElement("button"); b.type = "button"; b.textContent = q; b.onclick = function () { ask(q); }; ch.appendChild(b); });
+    renderCats(); renderRecent(); renderLog(); if (!$("favView").hidden) showFavs();
+  }
+
+  function distress(ar) {
+    return ar ? "آسف جداً إنك بتمر بده، وحلو إنك قلته. لو ممكن تنفذ الأفكار دي أو إنت في خطر دلوقتي، كلّم الطوارئ في بلدك أو خط مساعدة نفسية فوراً، أو روح لأي حد قريب منك. ما تفضلش لوحدك مع ده؛ قول لحد بتثق فيه النهارده. أنا مجرد مساعد لأدوات الذكاء الاصطناعي ومقدرش أدّيك الدعم اللي بيقدر يديه شخص حقيقي، لكن لو حابب تحكي اللي بيحصل أنا بسمعك."
+      : "I'm really sorry you're going through this, and I'm glad you said it. If you might act on these thoughts or you're in danger right now, please call your local emergency number or a crisis line in your country, or go to someone near you right away. Please don't stay alone with this: tell someone you trust today. I'm only an assistant for finding AI tools, so I can't give you the support a real person can, but if you want to tell me what's happening, I'm listening.";
+  }
+  function brief(t) { return { name: t.name, category: t.category, status: t.status, desc: (lang === "ar" ? (t.desc_ar || t.desc_en) : (t.desc_en || t.desc_ar)) || "" }; }
+
+  function ask(q) {
+    q = String(q || "").trim().slice(0, 200); if (!q || busy) return;
+    view("chat"); var c = curConv();
+    if (!c) { c = { id: String(Date.now()), title: q.slice(0, 40), msgs: [] }; convs.unshift(c); cur = c.id; }
+    var ql = isAr(q) ? "ar" : "en";
+    $("inp").value = ""; push("u", q);
+    if (DISTRESS.test(nrm(q)) || DISTRESS.test(q.toLowerCase())) { push("b", distress(ql === "ar")); return; }
+    var cands = rank(q);
+    if (!cands.length) { for (var i = c.msgs.length - 1; i >= 0 && !cands.length; i--) if (c.msgs[i].r === "b" && c.msgs[i].tl.length) cands = c.msgs[i].tl.map(byUrl).filter(Boolean); }
+    cands = cands.slice(0, 6);
+    var msgs = c.msgs.slice(-6).map(function (m) { return { role: m.r === "u" ? "user" : "assistant", content: String(m.t).slice(0, 400) }; });
+    busy = true; var wait = addBubble("b", str("think"));
+    var ctrl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    fetch(AI_URL, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ctrl ? ctrl.signal : undefined, body: JSON.stringify({ lang: ql, messages: msgs, candidates: cands.map(brief) }) })
+      .then(function (r) { clearTimeout(to); if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function (j) {
+        if (!j || !j.reply) throw new Error("empty reply");
+        var names = (j.tools || []).map(function (n) { return String(n).toLowerCase(); });
+        var picked = cands.filter(function (t) { return names.indexOf(String(t.name).toLowerCase()) >= 0; }).slice(0, 3);
+        return { text: j.reply, tl: picked.map(function (t) { return t.url; }), fb: "" };
+      })
+      .catch(function (e) {
+        clearTimeout(to);
+        return { text: cands.length ? str("found") : str("none"), tl: cands.slice(0, 4).map(function (t) { return t.url; }), fb: String(e && e.message ? e.message : e).slice(0, 60) };
+      })
+      .then(function (res) { busy = false; if (wait.parentNode) wait.parentNode.removeChild(wait); push("b", res.text, res.tl, res.fb); });
+  }
+
+  $("form").onsubmit = function (e) { e.preventDefault(); ask($("inp").value); };
+  $("menu").onclick = function () { $("app").classList.add("open"); };
+  $("scrim").onclick = function () { $("app").classList.remove("open"); };
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") $("app").classList.remove("open"); });
+  $("navCats").onclick = function () { $("catList").hidden = !$("catList").hidden; };
+  $("navFavs").onclick = showFavs;
+  $("newChat").onclick = function () { cur = null; view("chat"); renderLog(); renderRecent(); $("inp").focus(); };
+  $("q").addEventListener("input", renderRecent);
+  $("lang").onclick = function () { lang = lang === "ar" ? "en" : "ar"; save("vyro_lang", lang); applyLang(); };
+
+  function afterTools() { renderCats(); renderLog(); if (!$("favView").hidden) showFavs(); }
+  var cache = load("vyro_tools_cache_v1", null);
+  if (Array.isArray(cache) && cache.length) tools = cache;
+  applyLang();
+  try {
+    if (window.supabase) window.supabase.createClient(SUPA_URL, SUPA_KEY).from("tools").select("name,category,status,icon,url,desc_en,desc_ar,keywords").order("name").limit(5000)
+      .then(function (r) { if (r && !r.error && r.data && r.data.length) { tools = r.data; save("vyro_tools_cache_v1", r.data); afterTools(); } }, function () {});
+  } catch (e) {}
+})();
+</script>
+</body></html>
