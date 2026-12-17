@@ -280,6 +280,7 @@ function localAnswer(q) {
     bubble("me", q); inp.value = ""; history.push({ role: "user", content: q });
     var done = function (res) {
       var b = bubble("bot", res.text); cards(b, res.tools || []); history.push({ role: "assistant", content: res.text });
+      if (res.fb) { var nt = document.createElement("small"); nt.style.cssText = "display:block;margin-top:8px;color:#8ca9d0;font-size:11px"; nt.textContent = T("Quick answer (AI unavailable) · ", "رد سريع (الذكاء الاصطناعي مش متاح) · ") + res.fb; b.appendChild(nt); }
       if (window.speechSynthesis) { var sp = document.createElement("button"); sp.type = "button"; sp.className = "vc-say"; sp.textContent = "🔊 " + T("Listen", "استمع"); sp.onclick = function () { sayIt(res.text + ". " + (res.tools || []).map(function (t) { return t.name; }).join(", ")); }; b.appendChild(sp); }
     };
     if (isDistress(q)) { done(distressReply()); return; }
@@ -290,8 +291,10 @@ function localAnswer(q) {
     var wait = bubble("bot", T("Thinking…", "بفكر…"));
     var finish = function (res) { busy = false; if (wait.parentNode) wait.parentNode.removeChild(wait); done(res); };
     aiAnswer(q).then(null, function (e) {
-      if (window.console) console.warn("VYRO AI fallback:", e && e.message ? e.message : e);
-      return localAnswer(q);
+      var code = String(e && e.message ? e.message : e).slice(0, 60);
+      if (window.console) console.warn("VYRO AI fallback:", code);
+      var r = localAnswer(q);
+      return { text: r.text, tools: r.tools || [], fb: code };
     }).then(finish, function () {
       finish({ text: T("Something went wrong. Please try again.", "حصلت مشكلة. جرّب تاني."), tools: [] });
     });
