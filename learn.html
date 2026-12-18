@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="تعلّم الذكاء الاصطناعي — VYRO">
+<meta property="og:description" content="مسارات مجانية لتعلّم AI من الصفر للاحتراف.">
+<meta property="og:type" content="website">
+<title>تعلّم الذكاء الاصطناعي — VYRO</title>
+<meta name="description" content="مسارات مجانية لتعلّم الذكاء الاصطناعي من الصفر للاحتراف، مختارة بعناية من VYRO.">
+<style>
+:root{--bg:#f6f7fc;--card:#ffffff;--card2:#eef0fb;--text:#1b1e33;--muted:#5d6385;--accent:#6d4aff;--accent2:#0891b2;--ok:#059669;--border:#dfe2f2}
+:root[data-theme=dark]{--bg:#0b0d17;--card:#141828;--card2:#1a1f35;--text:#e8eaf6;--muted:#9aa1c3;--accent:#7c5cff;--accent2:#22d3ee;--ok:#34d399;--border:#262c4a}
+:root[data-theme=dark] .nav{background:rgba(11,13,23,.92)}
+:root[data-theme=dark] .card p,:root[data-theme=dark] .plan ol{color:#c5c9e6}
+:root[data-theme=dark] .tag.lvl1{color:#60a5fa}:root[data-theme=dark] .tag.lvl2{color:#fbbf24}:root[data-theme=dark] .tag.lvl3{color:#f87171}
+.tbtn{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:7px 14px;cursor:pointer;font-family:inherit;font-size:.9rem}
+.tbtn:hover{border-color:var(--accent)}
+.navr{display:flex;gap:14px;align-items:center}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:16px 5%;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(246,247,252,.92);backdrop-filter:blur(8px);z-index:10}
+.logo{font-weight:800;font-size:1.4rem;letter-spacing:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav a.back{color:var(--muted);font-size:.95rem}
+.nav a.back:hover{color:var(--text)}
+.hero{text-align:center;padding:64px 5% 32px}
+.hero h1{font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.3;margin-bottom:12px}
+.hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:640px;margin:0 auto}
+.wrap{max-width:1150px;margin:0 auto;padding:0 5% 60px}
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:30px 0}
+.goal{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;cursor:pointer;transition:.2s;text-align:right}
+.goal:hover,.goal.active{border-color:var(--accent);transform:translateY(-3px);background:var(--card2);box-shadow:0 8px 24px rgba(60,70,140,.12)}
+.goal .ic{font-size:1.8rem}
+.goal h3{margin:6px 0 2px;font-size:1.05rem}
+.goal p{color:var(--muted);font-size:.88rem}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 22px}
+.controls input{flex:1;min-width:200px;padding:11px 16px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:1rem;font-family:inherit}
+.chip{padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;font-family:inherit;font-size:.9rem}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+h2.sec{font-size:1.4rem;margin:34px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;transition:.2s}
+.card:hover{border-color:var(--accent2);transform:translateY(-3px);box-shadow:0 8px 24px rgba(60,70,140,.12)}
+.card h3{font-size:1.05rem}
+.card .by{color:var(--muted);font-size:.85rem}
+.card p{font-size:.9rem;color:#3d4266;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.75rem;padding:3px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--border);color:var(--muted)}
+.tag.free{color:var(--ok);border-color:rgba(5,150,105,.4)}
+.tag.lvl1{color:#2563eb}.tag.lvl2{color:#b45309}.tag.lvl3{color:#dc2626}
+.btn{display:inline-block;text-align:center;margin-top:6px;padding:9px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-weight:600;font-size:.92rem}
+.plan{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px}
+.plan ol{padding-right:22px;color:#3d4266}
+.plan li{margin:8px 0}
+.plan strong{color:var(--accent2)}
+.empty{color:var(--muted);text-align:center;padding:40px;display:none}
+.note{color:var(--muted);font-size:.85rem;margin-top:30px;text-align:center}
+footer{text-align:center;padding:26px;border-top:1px solid var(--border);color:var(--muted);font-size:.85rem}
+.prog{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.85rem}
+.prog label{cursor:pointer;display:flex;gap:6px;align-items:center}
+.card.done{opacity:.6}
+
+.pbar{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:0 0 22px}
+.pbar .row{display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted);margin-bottom:8px;gap:10px;flex-wrap:wrap}
+.track{height:10px;background:var(--card2);border-radius:999px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s}
+.linkbtn{background:none;border:none;color:var(--accent);cursor:pointer;font-family:inherit;font-size:.85rem}
+select.sort{padding:9px 12px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-family:inherit}
+.fav{background:none;border:none;font-size:1.25rem;cursor:pointer;color:var(--muted);align-self:flex-start;position:absolute;left:14px;top:12px}
+.fav.on{color:#f59e0b}
+.card{position:relative}
+.faq details{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{color:var(--muted);margin-top:8px;font-size:.93rem}
+.cta{margin-top:34px;text-align:center;background:linear-gradient(120deg,var(--accent),var(--accent2));border-radius:20px;padding:30px 20px;color:#fff}
+.cta h3{font-size:1.3rem;margin-bottom:6px}
+.cta a{display:inline-block;margin-top:12px;background:#fff;color:#1b1e33;padding:10px 22px;border-radius:12px;font-weight:700}
+#topBtn{position:fixed;bottom:20px;left:20px;width:44px;height:44px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:1.2rem;cursor:pointer;display:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.card{animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}}
+.chip:focus-visible,.btn:focus-visible,.goal:focus-visible,.tbtn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+
+.userbox{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
+.userbox span{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sync{font-size:.8rem;color:var(--ok)}
+dialog#authDlg{margin:auto;border:1px solid var(--border);border-radius:18px;background:var(--card);color:var(--text);padding:24px;width:min(92vw,400px)}
+dialog#authDlg::backdrop{background:rgba(0,0,0,.55)}
+dialog h3{margin-bottom:4px}
+dialog p.sub{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+dialog input{width:100%;padding:11px 14px;margin-bottom:10px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-family:inherit;font-size:1rem}
+dialog .btn,dialog .gbtn{width:100%;border:none;cursor:pointer;font-family:inherit;font-size:1rem}
+dialog .gbtn{margin-top:10px;padding:10px;border-radius:10px;background:var(--card2);color:var(--text);border:1px solid var(--border)}
+dialog .err{color:#ef4444;font-size:.85rem;min-height:1.2em;margin:4px 0}
+dialog .sw{margin-top:12px;text-align:center;font-size:.88rem;color:var(--muted)}
+dialog .x{float:left;background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer}
+</style>
+<script>(function(){var t=localStorage.getItem("vyro_theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
+</head>
+<body>
+
+<header class="nav">
+  <a href="index.html" class="logo">VYRO</a>
+  <div class="navr"><div class="userbox" id="userBox"><button class="tbtn" id="loginBtn" type="button">👤 تسجيل الدخول</button></div>
+    <button class="tbtn" id="themeBtn" type="button" aria-label="تبديل الثيم"></button><a href="index.html" class="back">← العودة للأدوات</a></div>
+</header>
+
+<section class="hero">
+  <h1>تعلّم <span>الذكاء الاصطناعي</span> خطوة بخطوة</h1>
+  <p>اختر هدفك، وسنعرض لك مسارًا من الدورات والموارد المجانية، من الصفر وحتى الاحتراف.</p>
+</section>
+
+<main class="wrap">
+
+  <div class="pbar">
+    <div class="row"><span id="pTxt"></span><button class="linkbtn" id="reset" type="button">إعادة ضبط التقدّم</button></div>
+    <div class="track"><div class="fill" id="pFill"></div></div>
+  </div>
+
+  <div class="goals" id="goals"></div>
+
+  <div class="controls">
+    <input id="search" type="search" placeholder="ابحث عن دورة أو موضوع...">
+    <button class="chip active" data-level="all">كل المستويات</button>
+    <button class="chip" data-level="1">مبتدئ</button>
+    <button class="chip" data-level="2">متوسط</button>
+    <button class="chip" data-level="3">متقدم</button>
+    <button class="chip" data-level="fav">⭐ المفضلة</button>
+    <select class="sort" id="sort" aria-label="الترتيب">
+      <option value="default">الترتيب الافتراضي</option>
+      <option value="lvl">من الأسهل للأصعب</option>
+      <option value="az">أبجديًا</option>
+    </select>
+  </div>
+
+  <h2 class="sec" id="resTitle">كل الموارد</h2>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">لا توجد نتائج مطابقة.</div>
+
+  <h2 class="sec">خطة مقترحة لمدة 90 يومًا</h2>
+  <div class="plan">
+    <ol>
+      <li><strong>الأيام 1–30 (الأساس):</strong> Elements of AI + Google AI Essentials لفهم المفاهيم والأخلاقيات.</li>
+      <li><strong>الأيام 31–60 (التطبيق):</strong> تعلّم أساسيات بايثون، ثم جرّب Kaggle Learn وGoogle Colab، وطبّق أدوات من VYRO.</li>
+      <li><strong>الأيام 61–90 (مشروع):</strong> Machine Learning Crash Course ثم ابنِ مشروعًا صغيرًا وانشره على GitHub.</li>
+    </ol>
+  </div>
+
+  <h2 class="sec">أسئلة شائعة</h2>
+  <div class="faq">
+    <details><summary>هل أحتاج برمجة لأتعلم الذكاء الاصطناعي؟</summary><p>لا. مسار "أستخدم AI في الدراسة والشغل" لا يحتاج برمجة. البرمجة (بايثون) مطلوبة فقط لو تريد بناء التطبيقات أو دخول تعلّم الآلة.</p></details>
+    <details><summary>من أين أبدأ لو كنت مبتدئًا تمامًا؟</summary><p>ابدأ بفلتر "مبتدئ" وخذ Elements of AI، ثم جرّب أدوات من دليل VYRO على مهام حقيقية في دراستك.</p></details>
+    <details><summary>هل كل الموارد مجانية؟</summary><p>الموارد المعروضة لها نسخة مجانية، لكن بعض المنصات مثل Coursera تعطي الشهادة بمقابل. التفاصيل قد تتغير، فراجع موقع كل دورة.</p></details>
+    <details><summary>كم أحتاج من الوقت يوميًا؟</summary><p>30 إلى 60 دقيقة يوميًا تكفي لإنهاء خطة الـ90 يومًا بالأعلى.</p></details>
+  </div>
+
+  <div class="cta">
+    <h3>جاهز تطبّق اللي اتعلمته؟</h3>
+    <p>جرّب أدوات الذكاء الاصطناعي المختارة في VYRO.</p>
+    <a href="index.html">استكشف الأدوات</a>
+  </div>
+
+  <p class="note">تفاصيل الدورات وتوفّر النسخ المجانية قد تتغير. تأكد من الموقع الرسمي لكل دورة. آخر تحديث: <span id="upd"></span></p>
+</main>
+
+<dialog id="authDlg">
+  <button class="x" id="authClose" type="button" aria-label="إغلاق">✕</button>
+  <h3 id="authTitle">تسجيل الدخول</h3>
+  <p class="sub">سجّل دخولك لحفظ تقدّمك ومفضلتك ومتابعتهما من أي جهاز.</p>
+  <form id="authForm">
+    <input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="email" required>
+    <input id="pass" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" autocomplete="current-password" minlength="6" required>
+    <div class="err" id="authErr" role="alert"></div>
+    <button class="btn" id="authSubmit" type="submit">دخول</button>
+  </form>
+  <button class="gbtn" id="googleBtn" type="button">الدخول بحساب Google</button>
+  <div class="sw"><span id="swTxt">ليس لديك حساب؟</span> <button class="linkbtn" id="swBtn" type="button">إنشاء حساب</button> · <button class="linkbtn" id="forgot" type="button">نسيت كلمة المرور</button></div>
+</dialog>
+<button id="topBtn" type="button" aria-label="أعلى الصفحة">↑</button>
+<footer>© <span id="yr"></span> VYRO — Discover AI. Do More.</footer>
+
+<script>
+const GOALS = [
+  {id:"all", ic:"🌐", t:"الكل", d:"كل الموارد المتاحة"},
+  {id:"use", ic:"💼", t:"أستخدم AI في الدراسة والشغل", d:"بدون برمجة"},
+  {id:"build", ic:"🛠️", t:"أبني تطبيقات بالـ AI", d:"بايثون وAPIs ونماذج جاهزة"},
+  {id:"ml", ic:"🧠", t:"أحترف تعلّم الآلة", d:"شبكات عصبية ونماذج لغوية"},
+  {id:"prompt", ic:"✍️", t:"هندسة الأوامر (Prompting)", d:"اكتب أوامر أدق وخذ نتائج أفضل"},
+  {id:"agents", ic:"🤖", t:"النماذج اللغوية والوكلاء", d:"LLMs وRAG وAI Agents"},
+  {id:"data", ic:"📊", t:"علم البيانات والتحليل", d:"pandas وSQL وتصوير البيانات"},
+  {id:"vision", ic:"👁️", t:"الرؤية الحاسوبية", d:"الصور والفيديو والشبكات الالتفافية"},
+  {id:"math", ic:"➗", t:"الرياضيات للـAI", d:"جبر خطي وإحصاء واحتمالات"},
+  {id:"ethics", ic:"⚖️", t:"الأخلاقيات والمسؤولية", d:"تحيّز وخصوصية واستخدام آمن"},
+  {id:"ar", ic:"🌍", t:"محتوى بالعربي", d:"شروحات بالعربية واللهجة المصرية"}
+];
+
+// level: 1 مبتدئ، 2 متوسط، 3 متقدم
+const COURSES = [
+  {t:"Elements of AI", by:"University of Helsinki", lvl:1, goals:["use","build","ml","ethics"], hrs:"20–30 ساعة", url:"https://www.elementsofai.com/",
+   d:"مقدمة مفاهيمية مجانية بدون أي برمجة، تبني فهمك للذكاء الاصطناعي وأخلاقياته."},
+  {t:"AI for Everyone", by:"Andrew Ng — Coursera", lvl:1, goals:["use"], hrs:"≈7 ساعات", url:"https://www.coursera.org/learn/ai-for-everyone",
+   d:"لغير التقنيين: كيف يعمل AI وكيف تستفيد منه في عملك. مجاني بوضع التدقيق (Audit)."},
+  {t:"Google AI Essentials", by:"Google", lvl:1, goals:["use","prompt"], hrs:"≈10 ساعات", url:"https://grow.google/ai-essentials/",
+   d:"أساسيات استخدام أدوات AI التوليدية في المهام اليومية."},
+  {t:"Python Tutorial الرسمي", by:"Python Software Foundation", lvl:1, goals:["build","ml"], hrs:"حسب وتيرتك", url:"https://docs.python.org/3/tutorial/",
+   d:"الشرح الرسمي المجاني لبايثون. ابدأ به قبل أي دورة تعلّم آلة."},
+  {t:"Kaggle Learn", by:"Kaggle", lvl:1, goals:["build","ml","data","vision"], hrs:"دورات قصيرة", url:"https://www.kaggle.com/learn",
+   d:"دورات عملية قصيرة في بايثون وpandas وتعلّم الآلة مع تطبيق مباشر."},
+  {t:"Google Colab", by:"Google", lvl:1, goals:["build","ml"], hrs:"أداة", url:"https://colab.research.google.com/",
+   d:"دفتر بايثون على المتصفح بدون تثبيت، مع إمكانية استخدام GPU مجانًا."},
+  {t:"Machine Learning Crash Course", by:"Google", lvl:2, goals:["build","ml"], hrs:"دورة مكثفة", url:"https://developers.google.com/machine-learning/crash-course",
+   d:"مدخل عملي لتعلّم الآلة بأمثلة وتمارين تفاعلية."},
+  {t:"AI for Beginners", by:"Microsoft", lvl:2, goals:["build","ml"], hrs:"12 أسبوعًا", url:"https://github.com/microsoft/AI-For-Beginners",
+   d:"منهج مفتوح المصدر على GitHub يغطي الأساسيات بدروس وتمارين."},
+  {t:"CS50's Introduction to AI with Python", by:"Harvard", lvl:2, goals:["build","ml","vision"], hrs:"7 أسابيع تقريبًا", url:"https://cs50.harvard.edu/ai/",
+   d:"دورة جامعية عملية تغطي البحث والتعلّم والشبكات العصبية بمشاريع."},
+  {t:"Practical Deep Learning for Coders", by:"fast.ai", lvl:2, goals:["build","ml"], hrs:"حسب وتيرتك", url:"https://course.fast.ai/",
+   d:"دورة مجانية بلا إعلانات تبدأ بالتطبيق ثم تشرح النظرية."},
+  {t:"Hugging Face Learn", by:"Hugging Face", lvl:2, goals:["build","ml","agents"], hrs:"دورات متعددة", url:"https://huggingface.co/learn",
+   d:"دورات عن النماذج اللغوية وNLP والوكلاء باستخدام مكتبات Hugging Face."},
+  {t:"DeepLearning.AI Short Courses", by:"DeepLearning.AI", lvl:2, goals:["use","build","prompt","agents"], hrs:"دورات قصيرة", url:"https://www.deeplearning.ai/short-courses/",
+   d:"دورات قصيرة في الـprompting وRAG والوكلاء (Agents)."},
+  {t:"Machine Learning Specialization", by:"Andrew Ng — DeepLearning.AI", lvl:3, goals:["ml"], hrs:"عدة أسابيع", url:"https://www.deeplearning.ai/courses/machine-learning-specialization/",
+   d:"التخصص الأشهر لأساسيات تعلّم الآلة. متاح للتدقيق مجانًا على Coursera."},
+  {t:"Neural Networks: Zero to Hero", by:"Andrej Karpathy", lvl:3, goals:["ml","agents"], hrs:"سلسلة فيديو", url:"https://karpathy.ai/zero-to-hero.html",
+   d:"تبني الشبكات العصبية والنماذج اللغوية من الصفر بالكود."},
+  {t:"Prompt Engineering Guide", by:"DAIR.AI", lvl:1, goals:["use","prompt","agents"], hrs:"مرجع مفتوح", url:"https://www.promptingguide.ai/",
+   d:"مرجع شامل لتقنيات كتابة الأوامر، ويغطي أيضًا RAG والوكلاء. مناسب كمرجع تعود إليه دائمًا."},
+  {t:"Learn Prompting", by:"Learn Prompting", lvl:1, goals:["use","prompt"], hrs:"دروس قصيرة", url:"https://learnprompting.org/",
+   d:"دروس تدريجية في كتابة الأوامر الفعّالة مع أمثلة تطبيقية."},
+  {t:"OpenAI Academy", by:"OpenAI", lvl:1, goals:["use","prompt"], hrs:"فيديوهات ودروس", url:"https://academy.openai.com/",
+   d:"موارد تعليمية لاستخدام أدوات الذكاء الاصطناعي في الدراسة والعمل."},
+  {t:"Anthropic Courses", by:"Anthropic", lvl:2, goals:["prompt","build","agents"], hrs:"دفاتر تفاعلية", url:"https://github.com/anthropics/courses",
+   d:"دفاتر تعليمية مفتوحة المصدر عن هندسة الأوامر واستخدام الـAPI."},
+  {t:"Generative AI for Beginners", by:"Microsoft", lvl:1, goals:["build","agents","prompt"], hrs:"21 درسًا تقريبًا", url:"https://github.com/microsoft/generative-ai-for-beginners",
+   d:"دروس عن بناء تطبيقات الذكاء الاصطناعي التوليدي بأمثلة كود جاهزة."},
+  {t:"LLM Course", by:"Hugging Face", lvl:2, goals:["agents","ml","build"], hrs:"دورة كاملة", url:"https://huggingface.co/learn/llm-course",
+   d:"تعلّم النماذج اللغوية الكبيرة باستخدام مكتبات Transformers وDatasets."},
+  {t:"AI Agents Course", by:"Hugging Face", lvl:2, goals:["agents","build"], hrs:"دورة تفاعلية", url:"https://huggingface.co/learn/agents-course",
+   d:"دورة مجانية بشهادة مجانية عن بناء ونشر وكلاء AI. تحتاج بايثون ومعرفة أساسية بالـPrompting."},
+  {t:"AI Agents for Beginners", by:"Microsoft", lvl:2, goals:["agents","build"], hrs:"دروس متعددة", url:"https://github.com/microsoft/ai-agents-for-beginners",
+   d:"دروس مفتوحة لبناء وكلاء الذكاء الاصطناعي من الأساس."},
+  {t:"LangChain Academy", by:"LangChain", lvl:3, goals:["agents","build"], hrs:"دورات قصيرة", url:"https://academy.langchain.com/",
+   d:"دورات عن بناء تطبيقات الوكلاء باستخدام LangChain وLangGraph."},
+  {t:"Kaggle: Intro to SQL", by:"Kaggle", lvl:1, goals:["data"], hrs:"دورة قصيرة", url:"https://www.kaggle.com/learn/intro-to-sql",
+   d:"أساسيات SQL لاستخراج البيانات وتحليلها بتمارين مباشرة."},
+  {t:"Kaggle: Pandas", by:"Kaggle", lvl:1, goals:["data","build"], hrs:"دورة قصيرة", url:"https://www.kaggle.com/learn/pandas",
+   d:"التعامل مع الجداول والبيانات بمكتبة pandas."},
+  {t:"Kaggle: Intro to Machine Learning", by:"Kaggle", lvl:1, goals:["data","ml"], hrs:"دورة قصيرة", url:"https://www.kaggle.com/learn/intro-to-machine-learning",
+   d:"أول نموذج تعلّم آلة لك، مع شرح التحقق والتحسين."},
+  {t:"Machine Learning for Beginners", by:"Microsoft", lvl:2, goals:["data","ml"], hrs:"12 أسبوعًا", url:"https://github.com/microsoft/ML-For-Beginners",
+   d:"منهج كلاسيكي في تعلّم الآلة بمشاريع وأسئلة اختبار."},
+  {t:"Kaggle: Computer Vision", by:"Kaggle", lvl:2, goals:["vision"], hrs:"دورة قصيرة", url:"https://www.kaggle.com/learn/computer-vision",
+   d:"مقدمة عملية للشبكات الالتفافية (CNN) وتصنيف الصور."},
+  {t:"CS231n: Deep Learning for Computer Vision", by:"Stanford", lvl:3, goals:["vision","ml"], hrs:"مقرر جامعي", url:"https://cs231n.stanford.edu/",
+   d:"المقرر الجامعي المشهور في الرؤية الحاسوبية،
