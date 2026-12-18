@@ -7,7 +7,7 @@
 <meta property="og:description" content="مسارات مجانية لتعلّم AI من الصفر للاحتراف.">
 <meta property="og:type" content="website">
 <title>تعلّم الذكاء الاصطناعي — VYRO</title>
-<meta name="description" content="مسارات مجانية لتعلّم الذكاء الاصطناعي من الصفر للاحتراف، مختارة بعناية من VYRO.">
+<meta name="description" content="مسارات لتعلّم الذكاء الاصطناعي من الصفر للاحتراف، مختارة بعناية من VYRO.">
 <style>
 :root{--bg:#f6f7fc;--card:#ffffff;--card2:#eef0fb;--text:#1b1e33;--muted:#5d6385;--accent:#6d4aff;--accent2:#0891b2;--ok:#059669;--border:#dfe2f2}
 :root[data-theme=dark]{--bg:#0b0d17;--card:#141828;--card2:#1a1f35;--text:#e8eaf6;--muted:#9aa1c3;--accent:#7c5cff;--accent2:#22d3ee;--ok:#34d399;--border:#262c4a}
@@ -61,7 +61,6 @@ footer{text-align:center;padding:26px;border-top:1px solid var(--border);color:v
 .prog{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.85rem}
 .prog label{cursor:pointer;display:flex;gap:6px;align-items:center}
 .card.done{opacity:.6}
-
 .pbar{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:0 0 22px}
 .pbar .row{display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted);margin-bottom:8px;gap:10px;flex-wrap:wrap}
 .track{height:10px;background:var(--card2);border-radius:999px;overflow:hidden}
@@ -82,7 +81,6 @@ select.sort{padding:9px 12px;border-radius:12px;border:1px solid var(--border);b
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.card{animation:none}}
 .chip:focus-visible,.btn:focus-visible,.goal:focus-visible,.tbtn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
-
 .userbox{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
 .userbox span{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sync{font-size:.8rem;color:var(--ok)}
@@ -97,7 +95,7 @@ dialog .err{color:#ef4444;font-size:.85rem;min-height:1.2em;margin:4px 0}
 dialog .sw{margin-top:12px;text-align:center;font-size:.88rem;color:var(--muted)}
 dialog .x{float:left;background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer}
 </style>
-<script>(function(){var t=localStorage.getItem("vyro_theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
+<script>(function(){var t=localStorage.getItem("vyro_theme");if(!t)t="dark";document.documentElement.setAttribute("data-theme",t)})()</script>
 </head>
 <body>
 
@@ -109,7 +107,7 @@ dialog .x{float:left;background:none;border:none;color:var(--muted);font-size:1.
 
 <section class="hero">
   <h1>تعلّم <span>الذكاء الاصطناعي</span> خطوة بخطوة</h1>
-  <p>اختر هدفك، وسنعرض لك مسارًا من الدورات والموارد المجانية، من الصفر وحتى الاحتراف.</p>
+  <p>اختر هدفك، وسنعرض لك مسارًا من الدورات والموارد، من الصفر وحتى الاحتراف.</p>
 </section>
 
 <main class="wrap">
@@ -152,7 +150,7 @@ dialog .x{float:left;background:none;border:none;color:var(--muted);font-size:1.
   <div class="faq">
     <details><summary>هل أحتاج برمجة لأتعلم الذكاء الاصطناعي؟</summary><p>لا. مسار "أستخدم AI في الدراسة والشغل" لا يحتاج برمجة. البرمجة (بايثون) مطلوبة فقط لو تريد بناء التطبيقات أو دخول تعلّم الآلة.</p></details>
     <details><summary>من أين أبدأ لو كنت مبتدئًا تمامًا؟</summary><p>ابدأ بفلتر "مبتدئ" وخذ Elements of AI، ثم جرّب أدوات من دليل VYRO على مهام حقيقية في دراستك.</p></details>
-    <details><summary>هل كل الموارد مجانية؟</summary><p>الموارد المعروضة لها نسخة مجانية، لكن بعض المنصات مثل Coursera تعطي الشهادة بمقابل. التفاصيل قد تتغير، فراجع موقع كل دورة.</p></details>
+    <details><summary>هل كل الموارد مجانية؟</summary><p>معظمها مجاني، لكن بعضها مثل Google AI Essentials باشتراك شهري بعد تجربة، وشهادات Coursera بمقابل. الوسم على كل كرت يوضح ذلك، والتفاصيل قد تتغير.</p></details>
     <details><summary>كم أحتاج من الوقت يوميًا؟</summary><p>30 إلى 60 دقيقة يوميًا تكفي لإنهاء خطة الـ90 يومًا بالأعلى.</p></details>
   </div>
 
@@ -199,11 +197,11 @@ const GOALS = [
 // level: 1 مبتدئ، 2 متوسط، 3 متقدم
 const COURSES = [
   {t:"Elements of AI", by:"University of Helsinki", lvl:1, goals:["use","build","ml","ethics"], hrs:"20–30 ساعة", url:"https://www.elementsofai.com/",
-   d:"مقدمة مفاهيمية مجانية بدون أي برمجة، تبني فهمك للذكاء الاصطناعي وأخلاقياته."},
-  {t:"AI for Everyone", by:"Andrew Ng — Coursera", lvl:1, goals:["use"], hrs:"≈7 ساعات", url:"https://www.coursera.org/learn/ai-for-everyone",
-   d:"لغير التقنيين: كيف يعمل AI وكيف تستفيد منه في عملك. مجاني بوضع التدقيق (Audit)."},
-  {t:"Google AI Essentials", by:"Google", lvl:1, goals:["use","prompt"], hrs:"≈10 ساعات", url:"https://grow.google/ai-essentials/",
-   d:"أساسيات استخدام أدوات AI التوليدية في المهام اليومية."},
+   d:"الجزء الأول (Introduction to AI) بدون برمجة، والجزء الثاني (Building AI) يفضَّل معه بعض أساسيات بايثون."},
+  {t:"AI for Everyone", by:"Andrew Ng — Coursera", lvl:1, goals:["use"], hrs:"≈7 ساعات", cost:"الشهادة بمقابل", url:"https://www.coursera.org/learn/ai-for-everyone",
+   d:"لغير التقنيين: 4 وحدات عن كيف يعمل AI وكيف تستفيد منه في عملك. الوصول والشهادة يحددهما خيار التسجيل على Coursera."},
+  {t:"Google AI Essentials", by:"Google", lvl:1, goals:["use","prompt"], hrs:"أقل من 5 ساعات", cost:"اشتراك مدفوع (تجربة 7 أيام)", url:"https://grow.google/ai-essentials/",
+   d:"5 وحدات عن أساسيات الذكاء الاصطناعي التوليدي وكتابة الأوامر والاستخدام المسؤول. الشهادة عبر Coursera باشتراك شهري."},
   {t:"Python Tutorial الرسمي", by:"Python Software Foundation", lvl:1, goals:["build","ml"], hrs:"حسب وتيرتك", url:"https://docs.python.org/3/tutorial/",
    d:"الشرح الرسمي المجاني لبايثون. ابدأ به قبل أي دورة تعلّم آلة."},
   {t:"Kaggle Learn", by:"Kaggle", lvl:1, goals:["build","ml","data","vision"], hrs:"دورات قصيرة", url:"https://www.kaggle.com/learn",
@@ -254,5 +252,4 @@ const COURSES = [
    d:"منهج كلاسيكي في تعلّم الآلة بمشاريع وأسئلة اختبار."},
   {t:"Kaggle: Computer Vision", by:"Kaggle", lvl:2, goals:["vision"], hrs:"دورة قصيرة", url:"https://www.kaggle.com/learn/computer-vision",
    d:"مقدمة عملية للشبكات الالتفافية (CNN) وتصنيف الصور."},
-  {t:"CS231n: Deep Learning for Computer Vision", by:"Stanford", lvl:3, goals:["vision","ml"], hrs:"مقرر جامعي", url:"https://cs231n.stanford.edu/",
-   d:"المقرر الجامعي المشهور في الرؤية الحاسوبية،
+  {t:"CS231n: Deep Learning for Computer Vision", by:"Stanford", l
