@@ -28,8 +28,7 @@ const MSG = {
   "auth/unauthorized-domain":"النطاق غير مضاف في Authorized domains داخل Firebase.",
   "auth/network-request-failed":"تعذّر الاتصال بالإنترنت."
 };
-const err = e => $("#authErr").textContent = MSG[e.code] || "حدث خطأ، حاول مرة أخرى.";
-
+const err = e => $("#authErr").textContent = MSG[e.code] || ("حدث خطأ: " + e.code);
 function setMode(m){
   mode = m;
   $("#authTitle").textContent = m==="login" ? "تسجيل الدخول" : "إنشاء حساب";
