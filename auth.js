@@ -4,10 +4,10 @@ import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/fireb
 
 // الصق إعدادات مشروعك من Firebase Console هنا
 const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  appId: "PASTE_APP_ID"
+  apiKey: "AIzaSyCroDqO-gT5AdmSpiHXnKLSyIndEo33C48",
+  authDomain: "vyro-learn.firebaseapp.com",
+  projectId: "vyro-learn",
+  appId: "1:461744153217:web:0dda3f483aff3d479aa380"
 };
 
 const $ = s => document.querySelector(s);
