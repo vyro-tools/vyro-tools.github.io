@@ -14,6 +14,7 @@
 <button class="di" id="dCats" type="button"><em>🗂️</em><span data-d="cats">Categories</span></button>
 <a class="di" href="compare.html"><em>⚖️</em><span data-d="compare">Compare tools</span></a>
 <a class="di" href="learn.html"><em>🎓</em><span data-d="learn">Learn AI</span></a>
+<a class="di" href="updates.html"><em>🔔</em><span data-d="updates">Updates</span></a>
 <div class="dsp"></div>
 <a class="dnew" href="assistant.html"><span data-d="new">New chat</span> ✎</a>
 </aside>
@@ -36,10 +37,6 @@
     <strong>✨ VYRO Assistant</strong><br>
     <span style="color:#aab4d1;">Chat to find the right tool for you</span>
   </a>
-  <a class="cat" href="learn.html" style="text-decoration:none;">
-    <strong>🎓 Learn AI</strong><br>
-    <span style="color:#aab4d1;">Free courses and learning paths, from zero to pro</span>
-  </a>
 </div>
 <div class="section-title"><h2 id="toolsTitle">Explore AI Tools</h2><small id="count"></small></div>
 <div class="tools" id="tools"></div><button class="more" id="moreBtn" hidden></button>
@@ -47,7 +44,7 @@
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="app.js?v=2"></script><script src="chat.js?v=4"></script><script>
-(function(){var D=document,$=function(i){return D.getElementById(i)},T={en:{assistant:"VYRO Assistant",explore:"Explore tools",cats:"Categories",compare:"Compare tools",learn:"Learn AI","new":"New chat",menu:"Menu"},ar:{assistant:"مساعد VYRO",explore:"استكشاف الأدوات",cats:"الفئات",compare:"مقارنة الأدوات",learn:"تعلّم AI","new":"محادثة جديدة",menu:"القائمة"}};
+(function(){var D=document,$=function(i){return D.getElementById(i)},T={en:{assistant:"VYRO Assistant",explore:"Explore tools",cats:"Categories",compare:"Compare tools",learn:"Learn AI",updates:"Updates","new":"New chat",menu:"Menu"},ar:{assistant:"مساعد VYRO",explore:"استكشاف الأدوات",cats:"الفئات",compare:"مقارنة الأدوات",learn:"تعلّم AI",updates:"آخر التحديثات","new":"محادثة جديدة",menu:"القائمة"}};
 function lab(){var l=/^ar/i.test(D.documentElement.lang)?"ar":"en";[].forEach.call(D.querySelectorAll("[data-d]"),function(e){e.textContent=T[l][e.getAttribute("data-d")]});$("menuBtn").setAttribute("aria-label",T[l].menu)}
 function set(o){$("drawer").classList.toggle("open",o);$("dscrim").classList.toggle("open",o);$("drawer").setAttribute("aria-hidden",String(!o))}
 function go(id){set(false);var e=$(id);if(e)e.scrollIntoView({behavior:"smooth",block:"start"})}
