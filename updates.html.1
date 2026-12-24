@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en" translate="no"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d20">
+<title>VYRO — Pulse: Price Changes, Updates &amp; News</title>
+<style>
+:root{--panel:#111a35;--line:#28365b;--white:#f4f6ff;--muted:#aab4d1;--cyan:#19c7e9;--purple:#9b57ff;--up:#ff6b6b;--down:#4ade80;--chg:#ffbc91}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#16224a 0,#080b1b 55%) fixed;color:var(--white);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #263152;position:sticky;top:0;background:#080b1bf2;z-index:5}
+header a{color:var(--white);text-decoration:none;border:1px solid #29375e;border-radius:30px;padding:9px 15px;font-size:14px}
+.brand{font-weight:800;letter-spacing:4px;font-size:22px}
+.brand span{background:linear-gradient(135deg,#9b48ff,#27c9ed);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:34px}
+main{max-width:960px;margin:auto;padding:28px 20px 60px}
+h1{margin:0 0 6px;font-size:clamp(28px,6vw,42px)}
+.sub{color:var(--muted);margin:0 0 20px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.stat{background:#0e1630;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px}
+.stat span{color:var(--muted);font-size:12px}
+.card{background:linear-gradient(145deg,#111a3a,#0b1128);border:1px solid #2c3d6e;border-radius:22px;padding:12px;margin-bottom:16px;position:relative;overflow:hidden}
+.card h2{margin:4px 8px 8px;font-size:15px;color:#c6cfea;font-weight:600}
+canvas{display:block;width:100%}
+#beat{height:110px}
+#net{height:480px;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:8px;font-size:12px;color:var(--muted)}
+.legend b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;margin-inline-end:6px;color:#080b1b;font-size:11px}
+#tip{position:absolute;pointer-events:none;background:#0b1128f2;border:1px solid #3b5489;border-radius:12px;padding:10px 12px;font-size:13px;display:none;max-width:260px;z-index:4;line-height:1.5}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.f{background:transparent;border:1px solid #36476e;color:#c6cfea;border-radius:30px;padding:8px 14px;cursor:pointer;font-size:14px}
+.f.on{background:#1b2350;border-color:#8c58ff;color:#fff}
+.item{background:var(--panel);border:1px solid #26365b;border-radius:18px;padding:14px 16px;margin-bottom:10px;border-inline-start:4px solid var(--c,#36476e)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.item h3{margin:0;font-size:17px}
+.date{color:#8d9bb9;font-size:12px;white-space:nowrap}
+.badge{display:inline-block;border-radius:30px;padding:3px 10px;font-size:12px;font-weight:700;margin:8px 0 0;border:1px solid var(--c);color:var(--c)}
+.item p{color:#bac5de;margin:8px 0 0;line-height:1.6;font-size:14px}
+.item a{color:var(--cyan);font-size:13px;text-decoration:none}
+.empty{text-align:center;color:#b7c2dd;padding:30px}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}#net{height:400px}}
+</style></head><body>
+<header><a href="index.html">← Home</a><div class="brand">VYRO <span>V</span></div></header>
+<main>
+<h1>Pulse</h1>
+<p class="sub">Live heartbeat of the AI tools in VYRO: price changes, product updates and news.</p>
+<div class="stats">
+<div class="stat"><b id="sUp" style="color:var(--up)">0</b><span>Price increases (30d)</span></div>
+<div class="stat"><b id="sDown" style="color:var(--down)">0</b><span>Price drops (30d)</span></div>
+<div class="stat"><b id="sUpd" style="color:var(--cyan)">0</b><span>Updates (30d)</span></div>
+<div class="stat"><b id="sNews" style="color:var(--purple)">0</b><span>News (30d)</span></div>
+</div>
+<div class="card"><h2>Heartbeat — last 30 days</h2><canvas id="beat"></canvas></div>
+<div class="card"><h2>Network — each node is a tool, its icon shows the latest event type</h2>
+<canvas id="net"></canvas><div id="tip"></div>
+<div class="legend">
+<span><b style="background:#ff6b6b">▲</b>Price increase</span>
+<span><b style="background:#4ade80">▼</b>Price drop</span>
+<span><b style="background:#ffbc91">$</b>Price change</span>
+<span><b style="background:#19c7e9">↻</b>Update</span>
+<span><b style="background:#9b57ff">N</b>News</span>
+</div></div>
+<div class="filters" id="filters">
+<button class="f on" data-k="all">All</button><button class="f" data-k="price">Prices</button><button class="f" data-k="update">Updates</button><button class="f" data-k="news">News</button>
+<button class="f" id="clearTool" style="display:none">✕ Tool filter</button></div>
+<div id="list"></div>
+</main>
+<script>
+(function(){
+var CFG={SUPABASE_URL:"PASTE_SUPABASE_URL",SUPABASE_ANON_KEY:"PASTE_SUPABASE_ANON_KEY"};
+var COL={up:"#ff6b6b",down:"#4ade80",chg:"#ffbc91",update:"#19c7e9",news:"#9b57ff"};
+var GLY={up:"▲",down:"▼",chg:"$",update:"↻",news:"N"};
+var NAME={up:"Price increase",down:"Price drop",chg:"Price change",update:"Update",news:"News"};
+var DAY=864e5,$=function(i){return document.getElementById(i)};
+var events=[],kindF="all",toolF=null,nodes=[],hover=null;
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
+function safeUrl(u){return /^https?:\/\//i.test(u||"")?u:""}
+function sev(e){
+ if(e.kind==="price"){var t=e.title||"";if(/زيادة|increase|up/i.test(t))return"up";if(/انخفاض|drop|down/i.test(t))return"down";return"chg"}
+ return e.kind==="update"?"update":"news"}
+function minP(s){
+ var re=/([$€£])\s?(\d+(?:\.\d+)?)\s?\/\s?(mo|yr)/g,m,best=null;
+ while((m=re.exec(s||""))){var v=parseFloat(m[2]);if(!best||(m[3]==="mo"&&best.u!=="mo")||(m[3]===best.u&&v<best.v))best={c:m[1],v:v,u:m[3]}}
+ return best?best.c+best.v+"/"+best.u:null}
+function priceInfo(e){
+ if(e.kind!=="price")return "";
+ var d=e.detail||"",p=d.split("|"),a=minP(p[0]),b=minP(p[1]);
+ if(a&&b)return a+" → "+b;
+ if(d.indexOf("→")>0)return d.slice(0,40);
+ return ""}
+function norm(r){
+ var k=r.kind||r.type||"update";
+ var e={tool:r.tool_name||r.tool||"",kind:k,title:r.title||"",detail:r.detail||r.note||"",url:r.source_url||r.url||"",date:new Date(r.published_at||r.date||0)};
+ if(!r.title&&r.type==="price")e.title="Price change: "+e.tool;
+ if(!r.detail&&r.from)e.detail=r.from+" → "+r.to;
+ e.s=sev(e);e.pi=priceInfo(e);return e}
+
+function load(){
+ var ok=CFG.SUPABASE_URL.indexOf("PASTE")<0&&CFG.SUPABASE_ANON_KEY.indexOf("PASTE")<0;
+ if(ok){
+  var u=CFG.SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/tool_events?select=tool_name,kind,title,detail,source_url,published_at&order=published_at.desc&limit=300";
+  return fetch(u,{headers:{apikey:CFG.SUPABASE_ANON_KEY,Authorization:"Bearer "+CFG.SUPABASE_ANON_KEY}}).then(function(r){if(!r.ok)throw 0;return r.json()});
+ }
+ return fetch("changes.json?t="+Date.now()).then(function(r){return r.json()})}
+
+function stats(){
+ var now=Date.now(),c={up:0,down:0,update:0,news:0};
+ events.forEach(function(e){if(now-e.date>30*DAY)return;if(c[e.s]!=null)c[e.s]++});
+ $("sUp").textContent=c.up;$("sDown").textContent=c.down;$("sUpd").textContent=c.update;$("sNews").textContent=c.news}
+
+function renderList(){
+ var rows=events.filter(function(e){
+  if(kindF!=="all"&&e.kind!==kindF)return false;
+  if(toolF&&e.tool!==toolF)return false;return true}).slice(0,80);
+ $("clearTool").style.display=toolF?"":"none";
+ if(toolF)$("clearTool").textContent="✕ "+toolF;
+ if(!rows.length){$("list").innerHTML='<div class="empty">No activity yet.</div>';return}
+ $("list").innerHTML=rows.map(function(e){
+  var u=safeUrl(e.url),d=isNaN(e.date)?"":e.date.toISOString().slice(0,10);
+  return '<div class="item" style="--c:'+COL[e.s]+'"><div class="top"><h3 dir="auto">'+esc(e.title||e.tool)+'</h3><span class="date">'+d+'</span></div>'
+  +'<span class="badge">'+NAME[e.s]+' · '+esc(e.tool)+(e.pi?' · '+esc(e.pi):'')+'</span>'
+  +(e.detail?'<p dir="auto">'+esc(e.detail)+'</p>':'')
+  +(u?'<p><a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Source ↗</a></p>':'')+'</div>'}).join("")}
+
+function fit(c){var r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);c.width=r.width*d;c.height=r.height*d;var x=c.getContext("2d");x.setTransform(d,0,0,d,0,0);return{x:x,w:r.width,h:r.height}}
+
+var beat,net;
+function buildNodes(){
+ var g={};
+ events.forEach(function(e){if(!e.tool)return;var n=g[e.tool]||(g[e.tool]={tool:e.tool,n:0,last:e.date,s:e.s,pi:e.pi,title:e.title,ev:e});n.n++});
+ var arr=Object.keys(g).map(function(k){return g[k]}).sort(function(a,b){return b.last-a.last}).slice(0,24);
+ var sp=net.w<500?58:78;
+ nodes=arr.map(function(n,i){
+  var a=i*2.399963,r=80+Math.sqrt(i+1)*sp*0.78;
+  n.bx=Math.cos(a)*r*(net.w<500?0.85:1.35);n.by=Math.sin(a)*r*0.85;n.r=13+Math.min(n.n,6)*1.2;n.seed=Math.random();
+  n.fast=Date.now()-n.last<2*DAY;return n});
+ nodes.forEach(function(n){var best=null,bd=1e9;nodes.forEach(function(m){if(m===n)return;var d=Math.hypot(m.bx-n.bx,m.by-n.by);if(d<bd){bd=d;best=m}});n.nb=best})}
+
+function drawNet(t){
+ var x=net.x,w=net.w,h=net.h,cx=w/2,cy=h/2;x.clearRect(0,0,w,h);
+ nodes.forEach(function(n){n.x=cx+n.bx+(reduce?0:Math.sin(t/1800+n.seed*9)*4);n.y=cy+n.by+(reduce?0:Math.cos(t/2100+n.seed*7)*4)});
+ x.lineWidth=1;
+ nodes.forEach(function(n){
+  x.strokeStyle="rgba(120,140,220,.16)";x.beginPath();x.moveTo(cx,cy);x.lineTo(n.x,n.y);x.stroke();
+  if(n.nb){x.strokeStyle="rgba(120,140,220,.08)";x.beginPath();x.moveTo(n.x,n.y);x.lineTo(n.nb.x,n.nb.y);x.stroke()}});
+ var g=x.createRadialGradient(cx,cy,2,cx,cy,34);g.addColorStop(0,"#9b48ff");g.addColorStop(1,"#27c9ed00");
+ x.fillStyle=g;x.beginPath();x.arc(cx,cy,34,0,7);x.fill();
+ x.fillStyle="#fff";x.font="800 13px system-ui";x.textAlign="center";x.textBaseline="middle";x.fillText("VYRO",cx,cy);
+ nodes.forEach(function(n){
+  var c=COL[n.s],sel=toolF===n.tool||hover===n;
+  var sp=reduce?0:(n.fast?.5:.16),ph=((t/1000)*sp+n.seed)%1;
+  if(!reduce){x.strokeStyle=c;x.globalAlpha=(1-ph)*.7;x.lineWidth=2;x.beginPath();x.arc(n.x,n.y,n.r+ph*(n.fast?34:22),0,7);x.stroke();x.globalAlpha=1}
+  x.shadowColor=c;x.shadowBlur=sel?26:12;x.fillStyle=c;x.beginPath();x.arc(n.x,n.y,n.r+(sel?3:0),0,7);x.fill();x.shadowBlur=0;
+  x.fillStyle="#080b1b";x.font="800 "+Math.round(n.r*0.95)+"px system-ui";x.textAlign="center";x.textBaseline="middle";x.fillText(GLY[n.s],n.x,n.y+1);
+  x.fillStyle="#f4f6ff";x.font="600 12px system-ui";x.textBaseline="top";x.fillText(n.tool.length>16?n.tool.slice(0,15)+"…":n.tool,n.x,n.y+n.r+6);
+  x.fillStyle=c;x.font="700 11px system-ui";
+  x.fillText(n.pi?n.pi:NAME[n.s],n.x,n.y+n.r+21)});
+}
+
+function drawBeat(t){
+ var x=beat.x,w=beat.w,h=beat.h,base=h*.62,now=new Date();now.setHours(0,0,0,0);
+ var cnt=[];for(var i=0;i<30;i++)cnt.push(0);
+ events.forEach(function(e){var d=Math.floor((now-new Date(e.date).setHours(0,0,0,0))/DAY);if(d>=0&&d<30)cnt[29-d]++});
+ var mx=Math.max.apply(null,cnt.concat([1]));
+ x.clearRect(0,0,w,h);
+ x.strokeStyle="rgba(120,140,220,.12)";x.lineWidth=1;for(var gx=0;gx<w;gx+=40){x.beginPath();x.moveTo(gx,0);x.lineTo(gx,h);x.stroke()}
+ var gr=x.createLinearGradient(0,0,w,0);gr.addColorStop(0,"#8744f9");gr.addColorStop(1,"#12bfe5");
+ x.strokeStyle=gr;x.lineWidth=2;x.shadowColor="#19c7e9";x.shadowBlur=10;x.beginPath();x.moveTo(0,base);
+ for(var k=0;k<30;k++){
+  var px=(k+.5)/30*w,a=cnt[k]?(cnt[k]/mx)*(h*.5)+8:0;
+  if(a){x.lineTo(px-9,base);x.lineTo(px-5,base-a*.3);x.lineTo(px,base-a);x.lineTo(px+4,base+a*.45);x.lineTo(px+9,base)}}
+ x.lineTo(w,base);x.stroke();x.shadowBlur=0;
+ if(!reduce){var sx=((t/40)%(w+60))-30;x.fillStyle="#fff";x.shadowColor="#fff";x.shadowBlur=14;x.beginPath();x.arc(sx,base,3,0,7);x.fill();x.shadowBlur=0}}
+
+function loop(t){drawNet(t);drawBeat(t);if(!reduce)requestAnimationFrame(loop)}
+var started=false;
+function setup(){beat=fit($("beat"));net=fit($("net"));buildNodes();if(!started){started=true;loop(performance.now())}else if(reduce){drawNet(0);drawBeat(0)}}
+
+function pick(ev){
+ var r=$("net").getBoundingClientRect(),mx=ev.clientX-r.left,my=ev.clientY-r.top,f=null,bd=1e9;
+ nodes.forEach(function(n){var d=Math.hypot(n.x-mx,n.y-my);if(d<n.r+12&&d<bd){bd=d;f=n}});return f}
+$("net").addEventListener("mousemove",function(ev){
+ var n=pick(ev),tip=$("tip");hover=n;
+ if(n){
+  var d=isNaN(n.last)?"":n.last.toISOString().slice(0,10);
+  tip.style.display="block";
+  tip.innerHTML="<b>"+esc(n.tool)+"</b><br><span style='color:"+COL[n.s]+"'>"+GLY[n.s]+" "+NAME[n.s]+"</span>"
+   +(n.pi?"<br>Old → New: <b>"+esc(n.pi)+"</b>":"")
+   +"<br><span style='color:#aab4d1'>"+d+" · "+n.n+" event(s)</span>"
+   +"<br><span dir='auto'>"+esc((n.title||"").slice(0,90))+"</span>";
+  var p=$("net").parentNode.getBoundingClientRect();
+  tip.style.left=Math.max(8,Math.min(ev.clientX-p.left+12,p.width-270))+"px";tip.style.top=(ev.clientY-p.top+12)+"px"}
+ else tip.style.display="none";
+ if(reduce)drawNet(0)});
+$("net").addEventListener("mouseleave",function(){hover=null;$("tip").style.display="none"});
+$("net").addEventListener("click",function(ev){
+ var n=pick(ev);toolF=n&&toolF!==n.tool?n.tool:null;renderList();if(reduce)drawNet(0)});
+$("clearTool").onclick=function(){toolF=null;renderList()};
+[].forEach.call(document.querySelectorAll(".f[data-k]"),function(b){b.onclick=function(){
+ [].forEach.call(document.querySelectorAll(".f[data-k]"),function(o){o.classList.remove("on")});
+ b.classList.add("on");kindF=b.getAttribute("data-k");renderList()}});
+addEventListener("resize",function(){if(net)setup()});
+
+load().then(function(j){events=(j||[]).map(norm).filter(function(e){return !isNaN(e.date)}).sort(function(a,b){return b.date-a.date})})
+.catch(function(){events=[]}).then(function(){stats();renderList();setup()});
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c11e12133f594a0ea58250f8f224e019"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
