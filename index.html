@@ -1,93 +1,201 @@
-<!doctype html>
-<html lang="en" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090d20"><title>VYRO — Discover AI. Do More.</title>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VYRO | محرك بحث أدوات الذكاء الاصطناعي</title>
 <style>
-:root{--bg:#080b1b;--panel:#111a35;--line:#29375e;--white:#f4f6ff;--muted:#aab4d1;--purple:#8457ff;--cyan:#19c7e9}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 10%,#121c3a 0,#080b1b 50%);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;border-bottom:1px solid #263152;position:sticky;top:0;background:#080b1bf2;z-index:3}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:4px;font-size:23px}.v{font-size:38px;background:linear-gradient(135deg,#9b48ff,#27c9ed);color:transparent;background-clip:text}.nav{display:flex;gap:10px;align-items:center}.nav button{color:var(--white);background:transparent;border:1px solid #29375e;border-radius:30px;padding:10px 15px;font-size:14px;cursor:pointer}main{max-width:900px;margin:auto;padding:34px 20px 60px}.hero{text-align:center;padding:40px 0 32px}.eyebrow{color:#83b4ee;letter-spacing:4px;font-size:13px;margin-bottom:24px}.headline{font-size:clamp(42px,9vw,76px);line-height:1.08;font-weight:800;margin:0 0 24px;letter-spacing:1px}.cyan{color:var(--cyan)}.purple{color:#9b57ff}.sub{font-size:20px;color:#c0c8dc;max-width:640px;margin:0 auto 28px}.searchbox{display:flex;gap:10px;padding:10px;border:1px solid #3b5489;border-radius:24px;background:#0e1630;box-shadow:0 0 30px #15254b66;margin:0 auto;max-width:760px}.searchbox input{flex:1;min-width:0;border:0;background:transparent;color:#fff;font-size:18px;padding:12px 14px;outline:none}.searchbox input::placeholder{color:#7885a8}.searchbox button{border:0;border-radius:18px;background:linear-gradient(120deg,#8744f9,#12bfe5);color:#fff;font-size:16px;font-weight:700;padding:14px 22px;cursor:pointer}.finder{max-width:760px;margin:0 auto 28px;padding:18px;border:1px solid #40558a;border-radius:22px;background:linear-gradient(145deg,#131e3e,#0e1630)}.finder h2{margin:0 0 8px;font-size:22px}.finder p{color:#aab4d1;margin:0 0 12px;line-height:1.6}.finderbox{display:flex;gap:8px}.finderbox input{flex:1;min-width:0;border:1px solid #354a79;border-radius:14px;background:#080f24;color:#fff;padding:12px;font-size:16px}.finderbox button{border:0;border-radius:14px;background:linear-gradient(120deg,#8744f9,#12bfe5);color:white;font-weight:700;padding:12px 18px;cursor:pointer}.finder-examples{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.finder-examples button{background:#172548;color:#c8d4f1;border:1px solid #344872;border-radius:30px;padding:7px 11px;font-size:13px;cursor:pointer}.finder-note{color:#7f91b6;font-size:12px;margin-top:9px}.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:36px 0 18px}.section-title h2{margin:0;font-size:24px}.section-title small{color:var(--muted)}.categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cat{background:#111a35;border:1px solid #28365b;color:#eaf0ff;border-radius:15px;padding:15px;text-align:start;font-size:15px;cursor:pointer}.cat.active{border-color:#8c58ff;background:#1b2350;box-shadow:0 0 12px #7c42ff33}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{background:transparent;border:1px solid #36476e;color:#c6cfea;border-radius:30px;padding:8px 14px;font-size:14px;cursor:pointer}.chip.active{background:#1b2350;border-color:#8c58ff;color:#fff}.tools{display:grid;grid-template-columns:1fr;gap:14px}.tool{background:#111a35;border:1px solid #26365b;border-radius:22px;padding:18px}.tool-top{display:flex;gap:14px;align-items:center}.ico{width:66px;height:66px;border-radius:18px;background:linear-gradient(145deg,#234c78,#18a9cb);display:grid;place-items:center;font-size:30px;flex-shrink:0}.tool h3{margin:0;font-size:20px;overflow-wrap:anywhere}.tool .type{color:#8fb2df;font-size:14px;margin-top:3px}.tool p{color:#bac5de;line-height:1.6;margin:14px 0}.tags{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}.tag{border:1px solid #36476e;border-radius:30px;padding:6px 12px;color:#c6cfea;font-size:13px}.status{font-weight:700}.status-free{border-color:#287c5a;color:#74e2ad;background:#102d27}.status-freemium{border-color:#5265b8;color:#aebcff;background:#172347}.status-paid{border-color:#b36a43;color:#ffbc91;background:#39251b}.status-trial{border-color:#9a7b38;color:#f3d27b;background:#342c19}.status-unverified{border-color:#65718e;color:#c4cbe0;background:#202a42}.tool a{display:block;text-decoration:none;text-align:center;background:#1a2b53;color:#fff;border:1px solid #304777;padding:14px;border-radius:15px;font-weight:650}.empty{text-align:center;color:#b7c2dd;padding:32px;grid-column:1/-1}.more{display:block;margin:20px auto 0;background:#1a2b53;color:#fff;border:1px solid #304777;border-radius:15px;padding:14px 28px;font-size:16px;cursor:pointer}.footer{border-top:1px solid #253253;color:#8d9bb9;padding:24px 0;text-align:center;font-size:13px;margin-top:50px}:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}body[dir=rtl] .searchbox,body[dir=rtl] .tool-top,body[dir=rtl] .section-title,body[dir=rtl] .nav{flex-direction:row-reverse}@media(min-width:650px){.categories{grid-template-columns:repeat(4,minmax(0,1fr))}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:56px}}
-.drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;width:300px;max-width:84vw;background:#0b1128;border-inline-end:1px solid #263152;z-index:50;transform:translateX(-105%);transition:transform .25s;display:flex;flex-direction:column;padding:18px 10px calc(14px + env(safe-area-inset-bottom))}body[dir=rtl] .drawer{transform:translateX(105%)}body[dir] .drawer.open,.drawer.open{transform:none}.dscrim{display:none;position:fixed;inset:0;background:#000a;z-index:40}.dscrim.open{display:block}.dbrand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:4px;font-size:22px;padding:4px 10px 18px}.di{display:flex;align-items:center;gap:14px;width:100%;background:transparent;border:0;color:var(--white);font:inherit;font-size:17px;padding:14px 10px;border-radius:12px;cursor:pointer;text-decoration:none;text-align:start}.di:hover{background:#16224a}.di em{font-style:normal;width:26px;text-align:center}.dsp{flex:1}.dnew{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:#fff;font-weight:700;font-size:16px;background:linear-gradient(120deg,#8744f9,#12bfe5);border-radius:999px;padding:14px}
-@media(max-width:560px){#homeBtn{display:none}}
+:root{--bg:#07090F;--panel:#0E121C;--line:#1E2535;--ink:#EEF2F8;--mut:#8691A6;--acc:#6EE7F9;--vio:#8B7BFF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;min-height:100vh;
+background-image:radial-gradient(900px 500px at 50% -10%,rgba(139,123,255,.22),transparent 60%),radial-gradient(600px 400px at 85% 30%,rgba(110,231,249,.08),transparent 60%);background-attachment:fixed}
+a{color:inherit;text-decoration:none;cursor:pointer}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 5%}
+.logo{font-weight:800;font-size:22px;letter-spacing:2px;cursor:pointer}
+.logo b{background:linear-gradient(90deg,var(--acc),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:6px}
+.links a{color:var(--mut);font-size:14px;padding:7px 14px;border-radius:20px}
+.links a:hover{background:var(--panel);color:var(--ink)}
+.stage{max-width:760px;margin:0 auto;padding:12vh 20px 0;text-align:center}
+.badge{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--acc);border:1px solid var(--line);background:rgba(14,18,28,.7);padding:6px 14px;border-radius:20px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc);display:inline-block}
+h1{font-size:clamp(30px,6vw,50px);margin:22px 0 8px;font-weight:800;line-height:1.3}
+h1 span{background:linear-gradient(90deg,var(--acc),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:17px}
+.box{margin-top:30px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px 16px;text-align:right;box-shadow:0 0 0 1px rgba(139,123,255,.15),0 20px 60px rgba(139,123,255,.12)}
+.box textarea{width:100%;background:none;border:0;outline:0;color:var(--ink);font:inherit;font-size:18px;resize:none;height:28px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.tags{display:flex;gap:8px}
+.tag{font-size:13px;color:var(--mut);border:1px solid var(--line);padding:5px 12px;border-radius:14px;cursor:pointer;background:none;font-family:inherit}
+.tag.on{color:var(--acc);border-color:rgba(110,231,249,.4)}
+.go{width:40px;height:40px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--acc),var(--vio));color:#06121F;font-weight:800;font-size:20px;cursor:pointer}
+.sugs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.sug{font-size:14px;color:#B8C2D6;background:var(--panel);border:1px solid var(--line);padding:9px 16px;border-radius:16px;cursor:pointer}
+.sug:hover{border-color:var(--vio)}
+.stats{display:flex;justify-content:center;gap:44px;margin-top:56px;color:var(--mut);font-size:14px}
+.stats b{display:block;color:var(--ink);font-size:24px}
+.cats{max-width:980px;margin:60px auto 40px;padding:0 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:right;cursor:pointer}
+.cat:hover{border-color:var(--acc)}
+.cat i{font-style:normal;font-size:24px}
+.cat div{font-weight:700;margin-top:8px}
+.cat small{color:var(--mut)}
+.res{max-width:760px;margin:10px auto 60px;padding:0 20px}
+.ai{background:linear-gradient(180deg,rgba(139,123,255,.12),rgba(14,18,28,.6));border:1px solid rgba(139,123,255,.35);border-radius:20px;padding:22px}
+.ai h4{display:flex;gap:8px;align-items:center;color:var(--vio);font-size:14px;margin-bottom:10px}
+.ai p{line-height:1.9;font-size:16px;color:#D5DCEA}
+.ai sup{color:var(--acc);font-weight:700}
+.src{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.src span{font-size:12px;color:var(--mut);border:1px solid var(--line);padding:4px 10px;border-radius:12px}
+.lbl{color:var(--mut);font-size:14px;margin:26px 0 12px}
+.item{display:flex;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.n{width:26px;height:26px;border-radius:8px;background:var(--line);color:var(--acc);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none}
+.ic{width:46px;height:46px;border-radius:12px;background:#171D2C;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.it{flex:1;min-width:0}
+.it b{font-size:17px}
+.it em{font-style:normal;font-size:12px;color:var(--acc);border:1px solid rgba(110,231,249,.3);padding:1px 8px;border-radius:10px;margin-right:8px}
+.it p{color:var(--mut);font-size:14.5px;margin-top:4px}
+.vis{color:#06121F;background:var(--acc);font-weight:700;font-size:13px;padding:8px 16px;border-radius:12px;align-self:center}
+.msg{text-align:center;color:var(--mut);padding:30px}
+footer{text-align:center;color:var(--mut);padding:26px;border-top:1px solid var(--line);font-size:14px}
+.hide{display:none!important}
+@media(max-width:700px){.links{display:none}.cats{grid-template-columns:1fr 1fr}.stats{gap:22px}.stage{padding-top:7vh}}
 </style>
-<style id="vyro-redesign">
-main{display:flex;flex-direction:column}
-main>*:not(.hero){order:10}
-.hero{display:contents}
-.hero>.eyebrow{order:1;margin-top:34px}
-.hero>.headline{order:2}
-.hero>.sub{order:3}
-main>.finder{order:4;width:100%;max-width:780px;margin:0 auto 14px;padding:20px;border-radius:26px;box-shadow:0 0 50px #2a1d6a55}
-.hero>.searchbox{order:5;width:100%;max-width:780px;padding:6px;border-radius:18px;box-shadow:none}
-.hero>.searchbox input{font-size:16px;padding:10px 12px}
-.hero>.searchbox button{padding:10px 18px;border-radius:13px}
-main>.stats{order:6}
-.finderbox input{padding:15px;font-size:17px;border-radius:16px}
-.finderbox button{border-radius:16px;padding:0 24px;font-size:16px}
-.finder-examples button:hover,.cat:hover,.svc:hover{border-color:#8c58ff}
-.cat{transition:.15s}.cat:hover{transform:translateY(-2px)}
-.tool{transition:.15s}.tool:hover{border-color:#4a5fa0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px 0 4px}
-.stat{background:#0e1630;border:1px solid #28365b;border-radius:18px;padding:16px;text-align:center}
-.stat b{display:block;font-size:30px;background:linear-gradient(120deg,#8744f9,#12bfe5);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat span{color:#aab4d1;font-size:13px}
-@media(max-width:560px){.finderbox{flex-direction:column}.finderbox button{padding:14px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body>
-<header><div class="nav"><button id="menuBtn" type="button">☰</button><button id="exploreBtn">↗ Explore</button><button id="langBtn">العربية</button></div><div class="nav"><button id="homeBtn">Home</button><div class="brand">VYRO <span class="v">V</span></div></div></header>
-<div class="dscrim" id="dscrim"></div>
-<aside class="drawer" id="drawer" aria-hidden="true">
-<div class="dbrand">VYRO <span class="v">V</span></div>
-<a class="di" href="assistant.html"><em>✨</em><span data-d="assistant">VYRO Assistant</span></a>
-<button class="di" id="dExplore" type="button"><em>🧭</em><span data-d="explore">Explore tools</span></button>
-<button class="di" id="dCats" type="button"><em>🗂️</em><span data-d="cats">Categories</span></button>
-<a class="di" href="compare.html"><em>⚖️</em><span data-d="compare">Compare tools</span></a>
-<a class="di" href="learn.html"><em>🎓</em><span data-d="learn">Learn AI</span></a>
-<a class="di" href="updates.html"><em>🔔</em><span data-d="updates">Updates</span></a>
-<div class="dsp"></div>
-<a class="dnew" href="assistant.html"><span data-d="new">New chat</span> ✎</a>
-</aside>
-<main>
-<section class="hero"><div class="eyebrow" id="eyebrow">ONE PLACE. ENDLESS POSSIBILITIES</div><h1 class="headline" id="headline">DISCOVER AI. <span class="cyan">DO</span><br><span class="purple">MORE.</span></h1><p class="sub" id="sub">Find the right AI tool for your needs — without the endless searching.</p>
-<form class="searchbox" id="searchForm"><input id="searchInput" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="Search (e.g. make a video from text)" aria-label="Search AI tools"><button type="submit" id="searchBtn">↗ Search</button></form></section>
-<section class="finder" id="finder"><h2 id="finderTitle">✨ AI Finder</h2><p id="finderSub">Tell VYRO what you want to do — discover tools that fit your goal.</p><form class="finderbox" id="finderForm"><input id="finderInput" type="search" placeholder="e.g. create a video from text, remove background, write a script" autocomplete="off"><button type="submit" id="finderBtn">Find tools</button></form><div class="finder-examples" id="finderExamples"></div><div class="finder-note" id="finderNote">Prototype: task-aware ranking prioritizes relevant tool descriptions and reduces unrelated categories.</div></section>
-<div class="stats">
-<div class="stat"><b>438</b><span>AI tools</span></div>
-<div class="stat"><b>Free</b><span>Plans &amp; trials listed</span></div>
-<div class="stat"><b>Daily</b><span>Price &amp; update tracking</span></div>
-</div>
-<div class="section-title"><h2 id="catTitle">Explore Categories</h2><small id="catHint">Pick what you want to create</small></div>
-<div class="categories" id="categories"></div><div class="chips" id="chips"></div><div class="section-title">
-  <h2>Compare AI Tools</h2>
-  <small>Choose your goal, budget, and experience</small>
+</head>
+<body>
+<nav>
+  <div class="logo" onclick="goHome()"><b>VYRO</b></div>
+  <div class="links"><a href="learn.html">تعلّم</a><a href="compare.html">قارن</a><a href="assistant.html">المساعد</a><a href="updates.html">التحديثات</a></div>
+</nav>
+
+<div id="home">
+  <div class="stage">
+    <span class="badge"><i class="dot"></i>محرك بحث بالذكاء الاصطناعي للأدوات</span>
+    <h1>اسأل، ونجد لك <span>الأداة المناسبة</span></h1>
+    <p class="sub" id="sub">اكتب ما تريد إنجازه، ونرشّح لك أفضل الأدوات.</p>
+    <div class="box">
+      <textarea id="q" placeholder="مثلًا: أريد أداة تحوّل الفيديو الطويل إلى مقاطع قصيرة..."></textarea>
+      <div class="row">
+        <div class="tags"><button class="tag on" id="t-all">الكل</button><button class="tag" id="t-free">مجاني</button></div>
+        <button class="go" id="go">↑</button>
+      </div>
+    </div>
+    <div class="sugs">
+      <span class="sug" data-q="أفضل أدوات المونتاج والفيديو">🎬 أفضل أدوات المونتاج</span>
+      <span class="sug" data-q="مساعد برمجة">💻 مساعد برمجة</span>
+      <span class="sug" data-q="تحويل النص إلى صوت">🎙️ تحويل النص إلى صوت</span>
+      <span class="sug" data-q="أتمتة العمل">⚡ أتمتة العمل</span>
+    </div>
+    <div class="stats">
+      <div><b id="s-tools">–</b>أداة</div>
+      <div><b id="s-cats">–</b>فئة</div>
+      <div><b>يوميًا</b>تحديث</div>
+    </div>
+  </div>
+  <div class="cats" id="cats"></div>
 </div>
 
-<div class="categories">
-  <a class="cat" href="compare.html" style="text-decoration:none;">
-    <strong>⚖️ Compare AI Tools</strong><br>
-    <span style="color:#aab4d1;">Find the best tool for your goal and budget</span>
-  </a>
-  <a class="cat" href="assistant.html" style="text-decoration:none;">
-    <strong>✨ VYRO Assistant</strong><br>
-    <span style="color:#aab4d1;">Chat to find the right tool for you</span>
-  </a>
-  <a class="cat" href="learn.html" style="text-decoration:none;">
-    <strong>🎓 Learn AI</strong><br>
-    <span style="color:#aab4d1;">Free courses and learning paths, from zero to pro</span>
-  </a>
-  <a class="cat" href="updates.html" style="text-decoration:none;">
-    <strong>🔔 Updates</strong><br>
-    <span style="color:#aab4d1;">Price changes and news for tools</span>
-  </a>
+<div id="results" class="hide">
+  <div class="res">
+    <div class="box" style="margin:0 0 22px">
+      <textarea id="q2"></textarea>
+    </div>
+    <div class="ai"><h4><i class="dot" style="background:var(--vio);box-shadow:0 0 10px var(--vio)"></i>إجابة VYRO</h4>
+      <p id="answer"></p><div class="src" id="src"></div></div>
+    <div class="lbl" id="lbl"></div>
+    <div id="list"></div>
+  </div>
 </div>
-<div class="section-title"><h2 id="toolsTitle">Explore AI Tools</h2><small id="count"></small></div>
-<div class="tools" id="tools"></div><button class="more" id="moreBtn" hidden></button>
-<div class="footer" id="footer">Tool details and free-plan availability may change. Verify on each tool’s official website.</div>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=2"></script><script src="chat.js?v=4"></script><script>
-(function(){var D=document,$=function(i){return D.getElementById(i)},T={en:{assistant:"VYRO Assistant",explore:"Explore tools",cats:"Categories",compare:"Compare tools",learn:"Learn AI",updates:"Updates","new":"New chat",menu:"Menu"},ar:{assistant:"مساعد VYRO",explore:"استكشاف الأدوات",cats:"الفئات",compare:"مقارنة الأدوات",learn:"تعلّم AI",updates:"آخر التحديثات","new":"محادثة جديدة",menu:"القائمة"}};
-function lab(){var l=/^ar/i.test(D.documentElement.lang)?"ar":"en";[].forEach.call(D.querySelectorAll("[data-d]"),function(e){e.textContent=T[l][e.getAttribute("data-d")]});$("menuBtn").setAttribute("aria-label",T[l].menu)}
-function set(o){$("drawer").classList.toggle("open",o);$("dscrim").classList.toggle("open",o);$("drawer").setAttribute("aria-hidden",String(!o))}
-function go(id){set(false);var e=$(id);if(e)e.scrollIntoView({behavior:"smooth",block:"start"})}
-$("menuBtn").onclick=function(){set(true)};$("dscrim").onclick=function(){set(false)};
-$("dExplore").onclick=function(){go("toolsTitle")};$("dCats").onclick=function(){go("catTitle")};
-D.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});
-new MutationObserver(lab).observe(D.documentElement,{attributes:true,attributeFilter:["lang"]});lab();})();
-</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c11e12133f594a0ea58250f8f224e019"}'></script><!-- End Cloudflare Web Analytics -->
-</body></html>
+
+<footer>VYRO | محرك بحث أدوات الذكاء الاصطناعي</footer>
+
+<script>
+const SUPABASE_URL="https://znysymqmjxpmcxfqpmqp.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_3-UXEREhL_p90z6FOmUCig_vRpSpCyr";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const SYN={"فيديو":"video","مونتاج":"video edit","برمجة":"code coding developer","كود":"code coding","صوت":"voice audio speech tts","صور":"image design","صورة":"image design","كتابة":"writing text","نص":"text writing","اتمتة":"automation workflow agents","أتمتة":"automation workflow agents","بحث":"search research","مجاني":"free freemium","ترجمة":"translate translation","موسيقى":"music audio","تصميم":"design image","بيانات":"data analytics","تعليم":"learning education","عرض":"presentation slides"};
+const ICONS=[["cod","💻"],["video","🎬"],["image","🎨"],["design","🎨"],["audio","🎙️"],["voice","🎙️"],["writ","✍️"],["auto","⚡"],["agent","⚡"],["chat","💬"],["research","🔎"],["search","🔎"],["data","📊"]];
+const iconFor=c=>{c=(c||"").toLowerCase();for(const[k,i]of ICONS)if(c.includes(k))return i;return"🤖"};
+let all=[],freeOnly=false;
+
+async function load(){
+  try{
+    const r=await fetch(SUPABASE_URL+"/rest/v1/tools?select=id,name,category,status,icon,url,desc_en,desc_ar,keywords&limit=1000",
+      {headers:{apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+SUPABASE_ANON_KEY}});
+    if(!r.ok)throw new Error(r.status);
+    all=await r.json();
+    stats();
+  }catch(e){$("sub").textContent="تعذّر تحميل الأدوات ("+e.message+")"}
+}
+
+function stats(){
+  const n=all.length,counts={};
+  all.forEach(t=>{if(t.category)counts[t.category]=(counts[t.category]||0)+1});
+  const cats=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  $("sub").textContent="اكتب ما تريد إنجازه، ونرشّح لك أفضل الأدوات من بين "+n+" أداة.";
+  $("s-tools").textContent=n;
+  $("s-cats").textContent=cats.length;
+  $("cats").innerHTML=cats.slice(0,4).map(([c,k])=>`<div class="cat" data-c="${esc(c)}"><i>${iconFor(c)}</i><div>${esc(c)}</div><small>${k} أداة</small></div>`).join("");
+}
+
+function tokens(q){
+  let out=[];
+  q.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").split(/\s+/).filter(w=>w.length>1).forEach(w=>{
+    out.push(w);
+    const bare=w.replace(/^(ال|لل|بال|وال)/,"");
+    if(bare!==w&&bare.length>1)out.push(bare);
+    for(const k in SYN)if(w===k||bare===k)out.push(...SYN[k].split(" "));
+  });
+  return [...new Set(out)];
+}
+
+function search(q,cat){
+  const ws=tokens(q);
+  let list=all.filter(t=>!freeOnly||t.status==="freemium");
+  if(cat)list=list.filter(t=>t.category===cat);
+  if(!ws.length)return list.slice(0,20);
+  return list.map(t=>{
+    const nm=(t.name||"").toLowerCase(),kw=(t.keywords||"").toLowerCase(),ct=(t.category||"").toLowerCase(),
+      ds=((t.desc_en||"")+" "+(t.desc_ar||"")).toLowerCase();
+    let s=0;
+    ws.forEach(w=>{if(nm.includes(w))s+=5;if(kw.includes(w))s+=3;if(ct.includes(w))s+=2;if(ds.includes(w))s+=1});
+    return{t,s};
+  }).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).map(x=>x.t).slice(0,20);
+}
+
+function show(q,cat){
+  if(!all.length)return;
+  const list=search(q||cat||"",cat);
+  $("home").classList.add("hide");$("results").classList.remove("hide");
+  $("q2").value=q||cat||"";
+  $("lbl").textContent="الأدوات المطابقة · "+list.length+" نتيجة";
+  if(!list.length){
+    $("answer").textContent="لم أجد أداة مطابقة لهذا الطلب. جرّب كلمات أبسط مثل: فيديو، برمجة، صوت.";
+    $("src").innerHTML="";$("list").innerHTML="";return;
+  }
+  const a=list[0],more=list.slice(1,3);
+  let txt=`أنسب خيار لطلبك هو <b>${esc(a.name)}</b>: ${esc(a.desc_ar||a.desc_en||"")}<sup>[1]</sup>`;
+  if(more.length)txt+=` ومن البدائل: ${more.map((t,i)=>`<b>${esc(t.name)}</b><sup>[${i+2}]</sup>`).join(" و")}.`;
+  $("answer").innerHTML=txt;
+  $("src").innerHTML=[a,...more].map((t,i)=>`<span>${i+1} · ${esc(t.name)}</span>`).join("");
+  $("list").innerHTML=list.map((t,i)=>`
+    <div class="item"><div class="n">${i+1}</div><div class="ic">${esc(t.icon||iconFor(t.category))}</div>
+    <div class="it"><b>${esc(t.name)}</b><em>${esc(t.category)}</em><p>${esc(t.desc_ar||t.desc_en||"")}</p></div>
+    <a class="vis" href="${esc(t.url)}" target="_blank" rel="noopener">زيارة</a></div>`).join("");
+  window.scrollTo(0,0);
+}
+function goHome(){$("results").classList.add("hide");$("home").classList.remove("hide");$("q").value="";}
+
+$("go").onclick=()=>{const q=$("q").value.trim();if(q)show(q)};
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();const q=$("q").value.trim();if(q)show(q)}});
+$("q2").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();const q=$("q2").value.trim();if(q)show(q)}});
+$("t-all").onclick=()=>{freeOnly=false;$("t-all").classList.add("on");$("t-free").classList.remove("on")};
+$("t-free").onclick=()=>{freeOnly=true;$("t-free").classList.add("on");$("t-all").classList.remove("on")};
+document.querySelectorAll(".sug").forEach(s=>s.onclick=()=>show(s.dataset.q));
+$("cats").onclick=e=>{const c=e.target.closest(".cat");if(c)show("",c.dataset.c)};
+load();
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"c11e12133f594a0ea58250f8f224e019"}'></script>
+</body>
+</html>
