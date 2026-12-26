@@ -4,7 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07090F">
-<title>VYRO | AI Tools Search</title>
+<title>VYRO | دليل وبحث أدوات الذكاء الاصطناعي</title>
+<meta name="description" content="VYRO دليل عربي وإنجليزي لأدوات الذكاء الاصطناعي. اكتب ما تريد إنجازه واحصل على ترشيحات مع الفئة والمنصة ونوع الخطة (مجاني أو مدفوع) وروابط المواقع الرسمية.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://vyro-tools.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VYRO | دليل أدوات الذكاء الاصطناعي">
+<meta property="og:description" content="ابحث عن أداة ذكاء اصطناعي مناسبة لمهمتك، وقارن الخطط، وافتح الموقع الرسمي.">
+<meta property="og:url" content="https://vyro-tools.github.io/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VYRO","url":"https://vyro-tools.github.io/","description":"Arabic/English directory and search for AI tools.","inLanguage":["ar","en"]}</script>
 <style>
 :root{--bg:#07090F;--panel:#0E121C;--soft:#171D2C;--line:#1E2535;--ink:#EEF2F8;--mut:#8691A6;--acc:#6EE7F9;--vio:#8B7BFF;--onacc:#06121F;--aitext:#D5DCEA;--navbg:rgba(7,9,15,.9);--g1:rgba(139,123,255,.22);--g2:rgba(110,231,249,.08)}
 :root[data-theme="light"]{--bg:#F5F7FC;--panel:#FFFFFF;--soft:#EEF1F8;--line:#DCE2EF;--ink:#0F172A;--mut:#5B6578;--acc:#0891B2;--vio:#6D4AFF;--onacc:#FFFFFF;--aitext:#1E293B;--navbg:rgba(245,247,252,.92);--g1:rgba(109,74,255,.12);--g2:rgba(8,145,178,.08)}
@@ -93,6 +102,9 @@ h1 .g{background:linear-gradient(90deg,var(--acc),var(--vio));-webkit-background
 .msg{text-align:center;color:var(--mut);padding:26px}
 footer{text-align:center;color:var(--mut);padding:26px;border-top:1px solid var(--line);font-size:13px;margin-top:50px}
 .hide{display:none!important}
+.st{display:inline-block;font-size:11px;font-weight:700;margin-inline-start:6px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--mut)}.st.free,.st.freemium{color:#22c55e;border-color:#22c55e}.st.paid{color:#f59e0b;border-color:#f59e0b}.st.unverified{color:var(--mut)}
+.priv{color:var(--mut);font-size:12px;margin-top:10px}
+.about{max-width:760px;margin:56px auto 0;padding:0 20px;text-align:start}.about h2{font-size:24px;margin-bottom:12px}.about p{color:var(--aitext);line-height:1.9;margin-bottom:10px;font-size:15px}.about a{color:var(--acc);text-decoration:underline}
 @media(max-width:560px){.cats{grid-template-columns:1fr 1fr}.stats{gap:8px}.stat b{font-size:22px}}
 </style>
 </head>
@@ -117,6 +129,7 @@ footer{text-align:center;color:var(--mut);padding:26px;border-top:1px solid var(
   <button class="di" id="dCats" type="button"><em>🗂️</em><span data-i="d_cats"></span></button>
   <a class="di" href="compare.html"><em>⚖️</em><span data-i="d_compare"></span></a>
   <a class="di" href="learn.html"><em>🎓</em><span data-i="d_learn"></span></a>
+  <button class="di" id="dAbout" type="button"><em>ℹ️</em><span data-i="d_about"></span></button>
   <a class="di" href="updates.html"><em>🔔</em><span data-i="d_updates"></span></a>
   <button class="di" id="dChat" type="button"><em>💬</em><span data-i="d_chat"></span></button>
   <div class="dsp"></div>
@@ -146,6 +159,7 @@ footer{text-align:center;color:var(--mut);padding:26px;border-top:1px solid var(
         <button class="go" id="go">↑</button>
       </div>
     </div>
+    <p class="priv" data-i="priv"></p>
     <div class="sugs">
       <span class="sug" data-sq="video" data-i="s1"></span>
       <span class="sug" data-sq="coding assistant" data-i="s2"></span>
@@ -190,6 +204,13 @@ footer{text-align:center;color:var(--mut);padding:26px;border-top:1px solid var(
     <div id="list"></div>
   </div>
 </div>
+<section class="about" id="about">
+  <h2 data-i="a_title"></h2>
+  <p data-i="a_p1"></p>
+  <p data-i="a_p2"></p>
+  <p data-i="a_p3"></p>
+  <p><a href="https://github.com/vyro-tools/vyro-tools.github.io/issues" target="_blank" rel="noopener" data-i="a_report"></a></p>
+</section>
 <footer id="footer"></footer>
 <script>
 const SUPABASE_URL="https://znysymqmjxpmcxfqpmqp.supabase.co";
@@ -213,6 +234,8 @@ res:n=>"الأدوات المطابقة · "+n+" نتيجة",
 noRes:"لم أجد أداة مطابقة لهذا الطلب. جرّب كلمات أبسط مثل: فيديو، برمجة، صوت، أو غيّر المنصة.",
 best:"أنسب خيار لطلبك هو",alt:"ومن البدائل:",and:" و",
 visit:"زيارة",err:e=>"تعذّر تحميل الأدوات ("+e+")",
+d_about:"عن VYRO",priv:"لا تكتب بيانات شخصية في البحث أو الشات. الترشيحات تعتمد على بيانات الدليل وقد تحتوي على أخطاء.",
+a_title:"عن VYRO",a_p1:"VYRO دليل مستقل لأدوات الذكاء الاصطناعي بالعربية والإنجليزية. تكتب المهمة التي تريد إنجازها، فيرشّح لك الموقع أدوات مناسبة مع الفئة والمنصة ونوع الخطة.",a_p2:"يعتمد الترشيح على مطابقة كلماتك مع اسم الأداة ووصفها وكلماتها المفتاحية وفئتها، وليس تقييمًا لجودة الأداة. الخطط المعلّمة «غير مؤكد» لم تتم مراجعتها بعد.",a_p3:"الأسعار والخطط المجانية تتغير باستمرار، فراجع الموقع الرسمي لكل أداة قبل الاشتراك. يُدار الموقع بشكل شخصي، وروابط الأدوات تفتح مواقعها الرسمية.",a_report:"أبلغ عن خطأ أو اقترح أداة",
 foot:"قد تتغير تفاصيل الأدوات وتوفر الخطط المجانية. تأكد من الموقع الرسمي لكل أداة."},
 en:{explore:"↗ Explore",langBtn:"العربية",home:"Home",
 d_assistant:"VYRO Assistant",d_explore:"Explore tools",d_cats:"Categories",d_compare:"Compare tools",d_learn:"Learn AI",d_updates:"Updates",d_chat:"Chat",d_new:"New chat",
@@ -232,11 +255,24 @@ res:n=>"Matching tools · "+n+" results",
 noRes:"No matching tool found. Try simpler words like: video, coding, voice, or change the platform.",
 best:"The best match for your request is",alt:"Alternatives:",and:", ",
 visit:"Visit",err:e=>"Could not load tools ("+e+")",
+d_about:"About",priv:"Don't enter personal data in search or chat. Suggestions come from the directory data and may contain errors.",
+a_title:"About VYRO",a_p1:"VYRO is an independent Arabic/English directory of AI tools. Describe the task you want to do and it suggests matching tools with category, platform and plan type.",a_p2:"Suggestions come from matching your words against each tool's name, description, keywords and category. It is not a quality rating. Tools labelled Unverified have not been reviewed yet.",a_p3:"Prices and free plans change often, so check each tool's official site before subscribing. The site is personally run, and tool links open the official websites.",a_report:"Report a mistake or suggest a tool",
 foot:"Tool details and free-plan availability may change. Verify on each tool's official website."}};
 const SYN={"فيديو":"video","مونتاج":"video edit","برمجة":"code coding developer","كود":"code coding","صوت":"voice audio speech tts","صور":"image design","صورة":"image design","كتابة":"writing text","نص":"text writing","اتمتة":"automation workflow agents","أتمتة":"automation workflow agents","بحث":"search research","مجاني":"free freemium","ترجمة":"translate translation","موسيقى":"music audio","تصميم":"design image","بيانات":"data analytics","تعليم":"learning education","عرض":"presentation slides"};
 const ICONS=[["cod","💻"],["video","🎬"],["image","🎨"],["design","🎨"],["audio","🎙️"],["voice","🎙️"],["writ","✍️"],["auto","⚡"],["agent","⚡"],["chat","💬"],["research","🔎"],["search","🔎"],["data","📊"]];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
+const POOL=["🎬","💻","🎨","🎙️","✍️","⚡","💬","🔎","📊","🧠","🎵","📷","🌐","📚","🛠️","📝","🤖","🧩","📈","🗣️","🖼️","🔊","🎓","📱","🧪","🔒","💼","🛒","🎮","📅","📧","🧾","🔬","🏥","⚖️","🗂️"];
+const CATICON={},USED=new Set();
+function catIcon(c){
+  if(CATICON[c])return CATICON[c];
+  const lc=String(c).toLowerCase(),cand=[];
+  for(const[k,i]of ICONS)if(lc.includes(k)&&!cand.includes(i))cand.push(i);
+  let h=0;for(const ch of String(c))h=(h*31+ch.charCodeAt(0))>>>0;
+  for(let n=0;n<POOL.length;n++)cand.push(POOL[(h+n)%POOL.length]);
+  const p=cand.find(i=>!USED.has(i))||cand[0];
+  USED.add(p);CATICON[c]=p;return p;
+}
 const iconFor=c=>{c=(c||"").toLowerCase();for(const[k,i]of ICONS)if(c.includes(k))return i;return"🤖"};
 let lang=localStorage.getItem("vyroLang")||"ar",theme=localStorage.getItem("vyroTheme")||"dark";
 let all=[],freeOnly=false,curCat="",page=48,loaded=false,lastView=null;
@@ -288,15 +324,15 @@ function stats(){
   const cats=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
   $("sub").textContent=T("sub")(all.length);
   $("s-tools").textContent=all.length;$("s-cats").textContent=cats.length;
-  $("cats").innerHTML=cats.map(([c,k])=>`<div class="cat${c===curCat?" on":""}" data-c="${esc(c)}"><i>${iconFor(c)}</i><div>${esc(c)}</div><small>${T("catCount")(k)}</small></div>`).join("");
+  $("cats").innerHTML=cats.map(([c,k])=>`<div class="cat${c===curCat?" on":""}" data-c="${esc(c)}"><i>${catIcon(c)}</i><div>${esc(c)}</div><small>${T("catCount")(k)}</small></div>`).join("");
 }
 function baseList(){
   const pl=$("plat").value;
-  return all.filter(t=>(!freeOnly||t.status==="freemium")&&(!pl||plats(t).includes(pl)));
+  return all.filter(t=>(!freeOnly||t.status==="freemium"||t.status==="free")&&(!pl||plats(t).includes(pl)));
 }
 function card(t,i){
   return `<div class="item">${i?`<div class="n">${i}</div>`:""}<div class="ic">${esc(t.icon||iconFor(t.category))}</div>
-  <div class="it"><b>${esc(t.name)}</b><em>${esc(t.category)}</em><p>${esc(desc(t))}</p>
+  <div class="it"><b>${esc(t.name)}</b><em>${esc(t.category)}</em>${t.status?`<span class="st ${esc(t.status)}">${esc((lang==="ar"?stAr:stEn)[t.status]||t.status)}</span>`:""}<p>${esc(desc(t))}</p>
   <div class="plats">${plats(t).map(p=>`<span>${esc(T("p_"+p)||p)}</span>`).join("")}</div></div>
   <a class="vis" href="${esc(t.url)}" target="_blank" rel="noopener">${T("visit")}</a></div>`;
 }
@@ -361,6 +397,7 @@ $("exploreBtn").onclick=()=>toSec("toolsTitle");
 $("dExplore").onclick=()=>toSec("toolsTitle");
 $("dCats").onclick=()=>toSec("catTitle");
 $("dChat").onclick=openVC;
+$("dAbout").onclick=()=>toSec("about");
 $("homeBtn").onclick=goHome;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")setDrawer(false)});
 document.querySelectorAll(".sug").forEach(s=>s.onclick=()=>{$("q").value=s.dataset.sq;show(s.dataset.sq)});
