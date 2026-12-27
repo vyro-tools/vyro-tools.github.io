@@ -240,7 +240,7 @@ noRes:"لم أجد أداة مطابقة لهذا الطلب. جرّب كلما�
 best:"أنسب خيار لطلبك هو",alt:"ومن البدائل:",and:" و",
 visit:"زيارة",err:e=>"تعذّر تحميل الأدوات ("+e+")",
 d_about:"عن VYRO",priv:"لا تكتب بيانات شخصية في البحث أو الشات. الترشيحات تعتمد على بيانات الدليل وقد تحتوي على أخطاء.",
-a_title:"عن VYRO",a_p1:"VYRO دليل مستقل لأدوات الذكاء الاصطناعي بالعربية والإنجليزية. تكتب المهمة التي تريد إنجازها، فيرشّح لك الموقع أدوات مناسبة مع الفئة والمنصة ونوع الخطة.",a_p2:"يعتمد الترشيح على مطابقة كلماتك مع اسم الأداة ووصفها وكلماتها المفتاحية وفئتها، وليس تقييمًا لجودة الأداة. الخطط المعلّمة «غير مؤكد» لم تتم مراجعتها بعد.",a_p3:"الأسعار والخطط المجانية تتغير باستمرار، فراجع الموقع الرسمي لكل أداة قبل الاشتراك. يُدار الموقع بشكل شخصي، وروابط الأدوات تفتح مواقعها الرسمية.",a_report:"أبلغ عن خطأ أو اقترح أداة",
+a_title:"عن VYRO",a_p1:"VYRO دليل مستقل لأدوات الذكاء الاصطناعي بالعربية والإنجليزية. تكتب المهمة التي تريد إنجازها، فيرشّح لك الموقع أدوات مناسبة مع الفئة والمنصة ونوع الخطة.",a_p2:"يعتمد الترشيح على مطابقة كلماتك مع اسم الأداة ووصفها وكلماتها المفتاحية وفئتها، وليس تقييمًا لجودة الأداة.",a_p3:"الأسعار والخطط المجانية تتغير باستمرار، فراجع الموقع الرسمي لكل أداة قبل الاشتراك. يُدار الموقع بشكل شخصي، وروابط الأدوات تفتح مواقعها الرسمية.",a_report:"أبلغ عن خطأ أو اقترح أداة",
 foot:"قد تتغير تفاصيل الأدوات وتوفر الخطط المجانية. تأكد من الموقع الرسمي لكل أداة."},
 en:{explore:"↗ Explore",langBtn:"العربية",home:"Home",
 d_assistant:"VYRO Assistant",d_explore:"Explore tools",d_cats:"Categories",d_compare:"Compare tools",d_learn:"Learn AI",d_updates:"Updates",d_chat:"Chat",d_new:"New chat",
@@ -261,7 +261,7 @@ noRes:"No matching tool found. Try simpler words like: video, coding, voice, or 
 best:"The best match for your request is",alt:"Alternatives:",and:", ",
 visit:"Visit",err:e=>"Could not load tools ("+e+")",
 d_about:"About",priv:"Don't enter personal data in search or chat. Suggestions come from the directory data and may contain errors.",
-a_title:"About VYRO",a_p1:"VYRO is an independent Arabic/English directory of AI tools. Describe the task you want to do and it suggests matching tools with category, platform and plan type.",a_p2:"Suggestions come from matching your words against each tool's name, description, keywords and category. It is not a quality rating. Tools labelled Unverified have not been reviewed yet.",a_p3:"Prices and free plans change often, so check each tool's official site before subscribing. The site is personally run, and tool links open the official websites.",a_report:"Report a mistake or suggest a tool",
+a_title:"About VYRO",a_p1:"VYRO is an independent Arabic/English directory of AI tools. Describe the task you want to do and it suggests matching tools with category, platform and plan type.",a_p2:"Suggestions come from matching your words against each tool's name, description, keywords and category. It is not a quality rating.",a_p3:"Prices and free plans change often, so check each tool's official site before subscribing. The site is personally run, and tool links open the official websites.",a_report:"Report a mistake or suggest a tool",
 foot:"Tool details and free-plan availability may change. Verify on each tool's official website."}};
 const SYN={"فيديو":"video","مونتاج":"video edit","برمجة":"code coding developer","كود":"code coding","صوت":"voice audio speech tts","صور":"image design","صورة":"image design","كتابة":"writing text","نص":"text writing","اتمتة":"automation workflow agents","أتمتة":"automation workflow agents","بحث":"search research","مجاني":"free freemium","ترجمة":"translate translation","موسيقى":"music audio","تصميم":"design image","بيانات":"data analytics","تعليم":"learning education","عرض":"presentation slides"};
 const ICONS=[["cod","💻"],["video","🎬"],["image","🎨"],["design","🎨"],["audio","🎙️"],["voice","🎙️"],["writ","✍️"],["auto","⚡"],["agent","⚡"],["chat","💬"],["research","🔎"],["search","🔎"],["data","📊"]];
@@ -358,7 +358,7 @@ function baseList(){
 }
 function card(t,i){
   return `<div class="item">${i?`<div class="n">${i}</div>`:""}<div class="ic">${esc(t.icon||iconFor(t.category))}</div>
-  <div class="it"><b>${esc(t.name)}</b><em>${esc(t.category)}</em>${t.status?`<span class="st ${esc(t.status)}">${esc((lang==="ar"?stAr:stEn)[t.status]||t.status)}</span>`:""}<p>${esc(desc(t))}</p>
+  <div class="it"><b>${esc(t.name)}</b><em>${esc(t.category)}</em>${t.status&&t.status!=="unverified"?`<span class="st ${esc(t.status)}">${esc((lang==="ar"?stAr:stEn)[t.status]||t.status)}</span>`:""}<p>${esc(desc(t))}</p>
   <div class="plats">${plats(t).map(p=>`<span>${esc(T("p_"+p)||p)}</span>`).join("")}</div></div>
   <a class="vis" href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener">${T("visit")}</a></div>`;
 }
