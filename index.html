@@ -12,7 +12,9 @@
 <meta property="og:title" content="VYRO | دليل أدوات الذكاء الاصطناعي">
 <meta property="og:description" content="ابحث عن أداة ذكاء اصطناعي مناسبة لمهمتك، وقارن الخطط، وافتح الموقع الرسمي.">
 <meta property="og:url" content="https://vyro-tools.github.io/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://vyro-tools.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vyro-tools.github.io/og.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VYRO","url":"https://vyro-tools.github.io/","description":"Arabic/English directory and search for AI tools.","inLanguage":["ar","en"]}</script>
 <style>
 :root{--bg:#07090F;--panel:#0E121C;--soft:#171D2C;--line:#1E2535;--ink:#EEF2F8;--mut:#8691A6;--acc:#6EE7F9;--vio:#8B7BFF;--onacc:#06121F;--aitext:#D5DCEA;--navbg:rgba(7,9,15,.9);--g1:rgba(139,123,255,.22);--g2:rgba(110,231,249,.08)}
@@ -27,7 +29,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:4px;font-size:23px;cursor:pointer}
 .v{font-size:38px;background:linear-gradient(135deg,var(--vio),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:0}
 @media(max-width:560px){#homeBtn{display:none}}
-.drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;width:300px;max-width:84vw;background:var(--panel);border-inline-end:1px solid var(--line);z-index:50;transform:translateX(-105%);transition:transform .25s;display:flex;flex-direction:column;padding:18px 10px calc(14px + env(safe-area-inset-bottom))}
+.drawer[aria-hidden="true"]{visibility:hidden}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;width:300px;max-width:84vw;background:var(--panel);border-inline-end:1px solid var(--line);z-index:50;transform:translateX(-105%);transition:transform .25s,visibility .25s;display:flex;flex-direction:column;padding:18px 10px calc(14px + env(safe-area-inset-bottom))}
 html[dir=rtl] .drawer{transform:translateX(105%)}
 .drawer.open{transform:none!important}
 .dscrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40}
@@ -53,7 +56,7 @@ h1 .g{background:linear-gradient(90deg,var(--acc),var(--vio));-webkit-background
 .plat-sel{background:var(--panel);color:var(--mut);border:1px solid var(--line);border-radius:14px;padding:5px 10px;font-family:inherit;font-size:13px;cursor:pointer}
 .go{width:40px;height:40px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--acc),var(--vio));color:var(--onacc);font-weight:800;font-size:20px;cursor:pointer;flex:none}
 .sugs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
-.sug{font-size:14px;color:var(--mut);background:var(--panel);border:1px solid var(--line);padding:9px 16px;border-radius:16px;cursor:pointer}
+.sug{font-family:inherit;font-size:14px;color:var(--mut);background:var(--panel);border:1px solid var(--line);padding:9px 16px;border-radius:16px;cursor:pointer}
 .sug:hover{border-color:var(--vio);color:var(--ink)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center}
@@ -64,7 +67,7 @@ h1 .g{background:linear-gradient(90deg,var(--acc),var(--vio));-webkit-background
 .sec-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .cnt{color:var(--mut);font-size:14px}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:18px}
-.cat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:start;cursor:pointer;transition:.2s}
+.cat{font-family:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:start;cursor:pointer;transition:.2s}
 .cat:hover,.cat.on{border-color:var(--acc);transform:translateY(-2px)}
 .cat i{font-style:normal;font-size:24px}
 .cat div{font-weight:700;margin-top:8px}
@@ -102,6 +105,8 @@ h1 .g{background:linear-gradient(90deg,var(--acc),var(--vio));-webkit-background
 .msg{text-align:center;color:var(--mut);padding:26px}
 footer{text-align:center;color:var(--mut);padding:26px;border-top:1px solid var(--line);font-size:13px;margin-top:50px}
 .hide{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.skel{height:90px;border-radius:16px;background:linear-gradient(90deg,var(--panel),var(--soft),var(--panel));background-size:200% 100%;animation:sk 1.2s infinite}@keyframes sk{to{background-position:-200% 0}}
 .st{display:inline-block;font-size:11px;font-weight:700;margin-inline-start:6px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--mut)}.st.free,.st.freemium{color:#22c55e;border-color:#22c55e}.st.paid{color:#f59e0b;border-color:#f59e0b}.st.unverified{color:var(--mut)}
 .priv{color:var(--mut);font-size:12px;margin-top:10px}
 .about{max-width:760px;margin:56px auto 0;padding:0 20px;text-align:start}.about h2{font-size:24px;margin-bottom:12px}.about p{color:var(--aitext);line-height:1.9;margin-bottom:10px;font-size:15px}.about a{color:var(--acc);text-decoration:underline}
@@ -111,14 +116,14 @@ footer{text-align:center;color:var(--mut);padding:26px;border-top:1px solid var(
 <body>
 <header>
   <div class="nav">
-    <button class="ibtn" id="menuBtn" type="button">☰</button>
+    <button class="ibtn" id="menuBtn" type="button" aria-label="القائمة / Menu">☰</button>
     <button class="ibtn" id="exploreBtn" type="button"></button>
     <button class="ibtn" id="langBtn" type="button"></button>
-    <button class="ibtn" id="theme" type="button" title="Theme">☀️</button>
+    <button class="ibtn" id="theme" type="button" title="Theme" aria-label="Theme">☀️</button>
   </div>
   <div class="nav">
     <button class="ibtn" id="homeBtn" type="button"></button>
-    <div class="brand" onclick="goHome()">VYRO <span class="v">V</span></div>
+    <div class="brand" role="button" tabindex="0" onclick="goHome()" onkeydown="if(event.key==='Enter')goHome()">VYRO <span class="v">V</span></div>
   </div>
 </header>
 <div class="dscrim" id="dscrim"></div>
@@ -141,7 +146,7 @@ footer{text-align:center;color:var(--mut);padding:26px;border-top:1px solid var(
     <h1><span data-i="h1a"></span> <span class="g" data-i="h1b"></span></h1>
     <p class="sub" id="sub"></p>
     <div class="box">
-      <textarea id="q" dir="auto" data-ph="ph"></textarea>
+      <textarea id="q" dir="auto" data-ph="ph" aria-label="Search"></textarea>
       <div class="row">
         <div class="tags">
           <button class="tag on" id="t-all" data-i="all"></button>
@@ -156,15 +161,15 @@ footer{text-align:center;color:var(--mut);padding:26px;border-top:1px solid var(
             <option value="api" data-i="p_api"></option>
           </select>
         </div>
-        <button class="go" id="go">↑</button>
+        <button class="go" id="go" aria-label="Search">↑</button>
       </div>
     </div>
     <p class="priv" data-i="priv"></p>
     <div class="sugs">
-      <span class="sug" data-sq="video" data-i="s1"></span>
-      <span class="sug" data-sq="coding assistant" data-i="s2"></span>
-      <span class="sug" data-sq="voice text to speech" data-i="s3"></span>
-      <span class="sug" data-sq="automation" data-i="s4"></span>
+      <button type="button" class="sug" data-sq="video" data-i="s1"></button>
+      <button type="button" class="sug" data-sq="coding assistant" data-i="s2"></button>
+      <button type="button" class="sug" data-sq="voice text to speech" data-i="s3"></button>
+      <button type="button" class="sug" data-sq="automation" data-i="s4"></button>
     </div>
     <div class="stats">
       <div class="stat"><b id="s-tools">–</b><span data-i="u_tools"></span></div>
@@ -189,15 +194,15 @@ footer{text-align:center;color:var(--mut);padding:26px;border-top:1px solid var(
       <h2 id="toolsTitle"></h2>
       <div style="display:flex;gap:10px;align-items:center"><span class="cnt" id="toolsCount"></span><button class="reset hide" id="reset" data-i="showAll"></button></div>
     </div>
-    <div class="tgrid" id="tgrid"></div>
+    <div class="tgrid" id="tgrid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
     <div class="msg hide" id="tmsg"></div>
     <button class="more hide" id="more" data-i="more"></button>
   </div>
 </div>
 <div id="results" class="hide">
   <div class="res">
-    <div class="top-head"><button class="reset" onclick="goHome()" data-i="back"></button></div>
-    <div class="box" style="margin:0 0 22px"><textarea id="q2" dir="auto"></textarea></div>
+    <div class="top-head"><button class="reset" onclick="history.length>1&&location.search?history.back():goHome()" data-i="back"></button></div>
+    <div class="box" style="margin:0 0 22px"><textarea id="q2" dir="auto" aria-label="Search"></textarea></div>
     <div class="ai"><h4><i class="dot" style="background:var(--vio);box-shadow:0 0 10px var(--vio)"></i><span data-i="aiTitle"></span></h4>
       <p id="answer"></p><div class="src" id="src"></div></div>
     <div class="lbl" id="lbl"></div>
@@ -218,14 +223,14 @@ const SUPABASE_ANON_KEY="sb_publishable_3-UXEREhL_p90z6FOmUCig_vRpSpCyr";
 const I18N={
 ar:{explore:"↗ استكشف",langBtn:"English",home:"الرئيسية",
 d_assistant:"مساعد VYRO",d_explore:"استكشاف الأدوات",d_cats:"الفئات",d_compare:"مقارنة الأدوات",d_learn:"تعلّم AI",d_updates:"آخر التحديثات",d_chat:"الشات",d_new:"محادثة جديدة",
-badge:"محرك بحث بالذكاء الاصطناعي للأدوات",h1a:"اسأل، ونجد لك",h1b:"الأداة المناسبة",
+badge:"محرك بحث ذكي لأدوات الذكاء الاصطناعي",h1a:"اسأل، ونجد لك",h1b:"الأداة المناسبة",
 sub:n=>"اكتب ما تريد إنجازه، ونرشّح لك أفضل الأدوات من بين "+n+" أداة.",subLoading:"اكتب ما تريد إنجازه، ونرشّح لك أفضل الأدوات.",
 ph:"مثلًا: أريد أداة تحوّل الفيديو الطويل إلى مقاطع قصيرة...",all:"الكل",free:"مجاني",
 p_all:"كل المنصات",p_web:"🌐 ويب",p_desktop:"🖥️ كمبيوتر",p_mobile:"📱 موبايل",p_tablet:"📲 تابلت",p_extension:"🧩 إضافة متصفح",p_api:"🔌 API",
 s1:"🎬 أفضل أدوات المونتاج",s2:"💻 مساعد برمجة",s3:"🎙️ تحويل النص إلى صوت",s4:"⚡ أتمتة العمل",
-u_tools:"أداة ذكاء اصطناعي",u_cats:"فئة",u_daily:"يوميًا",u_track:"تتبع الأسعار والتحديثات",
+u_tools:"أداة ذكاء اصطناعي",u_cats:"فئة",u_daily:"مجاني",u_track:"للتصفح والمقارنة",
 secTitle:"استكشف الفئات",toolsAll:"استكشف الأدوات",toolsIn:c=>"أدوات فئة "+c,count:n=>n+" أداة",catCount:n=>n+" أداة",
-showAll:"عرض كل الأدوات",more:"عرض المزيد",none:"لا توجد أدوات مطابقة.",back:"← رجوع",aiTitle:"إجابة VYRO",
+showAll:"عرض كل الأدوات",more:"عرض المزيد",none:"لا توجد أدوات مطابقة.",back:"← رجوع",aiTitle:"ترشيحات VYRO",
 q1t:"⚖️ قارن أدوات الذكاء الاصطناعي",q1d:"اعثر على الأفضل لهدفك وميزانيتك",
 q2t:"✨ مساعد VYRO",q2d:"تحدّث معه ليرشّح لك الأداة المناسبة",
 q3t:"🎓 تعلّم الذكاء الاصطناعي",q3d:"دورات مجانية ومسارات تعلّم من الصفر للاحتراف",
@@ -239,14 +244,14 @@ a_title:"عن VYRO",a_p1:"VYRO دليل مستقل لأدوات الذكاء ا�
 foot:"قد تتغير تفاصيل الأدوات وتوفر الخطط المجانية. تأكد من الموقع الرسمي لكل أداة."},
 en:{explore:"↗ Explore",langBtn:"العربية",home:"Home",
 d_assistant:"VYRO Assistant",d_explore:"Explore tools",d_cats:"Categories",d_compare:"Compare tools",d_learn:"Learn AI",d_updates:"Updates",d_chat:"Chat",d_new:"New chat",
-badge:"AI search engine for tools",h1a:"Ask, and we'll find you",h1b:"the right tool",
+badge:"Smart search for AI tools",h1a:"Ask, and we'll find you",h1b:"the right tool",
 sub:n=>"Describe what you want to do and we'll suggest the best tools out of "+n+".",subLoading:"Describe what you want to do and we'll suggest the best tools.",
 ph:"e.g. I need a tool that turns long videos into short clips...",all:"All",free:"Free",
 p_all:"All platforms",p_web:"🌐 Web",p_desktop:"🖥️ Desktop",p_mobile:"📱 Mobile",p_tablet:"📲 Tablet",p_extension:"🧩 Extension",p_api:"🔌 API",
 s1:"🎬 Best video editors",s2:"💻 Coding assistant",s3:"🎙️ Text to speech",s4:"⚡ Work automation",
-u_tools:"AI tools",u_cats:"categories",u_daily:"Daily",u_track:"Price & update tracking",
+u_tools:"AI tools",u_cats:"categories",u_daily:"Free",u_track:"to browse & compare",
 secTitle:"Explore Categories",toolsAll:"Explore AI Tools",toolsIn:c=>c+" tools",count:n=>n+" tools",catCount:n=>n+" tools",
-showAll:"Show all tools",more:"Show more",none:"No matching tools.",back:"← Back",aiTitle:"VYRO answer",
+showAll:"Show all tools",more:"Show more",none:"No matching tools.",back:"← Back",aiTitle:"VYRO suggestions",
 q1t:"⚖️ Compare AI Tools",q1d:"Find the best tool for your goal and budget",
 q2t:"✨ VYRO Assistant",q2d:"Chat to find the right tool for you",
 q3t:"🎓 Learn AI",q3d:"Free courses and learning paths, from zero to pro",
@@ -262,6 +267,7 @@ const SYN={"فيديو":"video","مونتاج":"video edit","برمجة":"code c
 const ICONS=[["cod","💻"],["video","🎬"],["image","🎨"],["design","🎨"],["audio","🎙️"],["voice","🎙️"],["writ","✍️"],["auto","⚡"],["agent","⚡"],["chat","💬"],["research","🔎"],["search","🔎"],["data","📊"]];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
+const safeUrl=u=>/^https?:\/\//i.test(String(u||""))?u:"#";
 const POOL=["🎬","💻","🎨","🎙️","✍️","⚡","💬","🔎","📊","🧠","🎵","📷","🌐","📚","🛠️","📝","🤖","🧩","📈","🗣️","🖼️","🔊","🎓","📱","🧪","🔒","💼","🛒","🎮","📅","📧","🧾","🔬","🏥","⚖️","🗂️"];
 const CATICON={},USED=new Set();
 function catIcon(c){
@@ -274,7 +280,7 @@ function catIcon(c){
   USED.add(p);CATICON[c]=p;return p;
 }
 const iconFor=c=>{c=(c||"").toLowerCase();for(const[k,i]of ICONS)if(c.includes(k))return i;return"🤖"};
-let lang=localStorage.getItem("vyroLang")||"ar",theme=localStorage.getItem("vyroTheme")||"dark";
+let lang=localStorage.getItem("vyroLang")||"ar",theme=localStorage.getItem("vyroTheme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
 let all=[],freeOnly=false,curCat="",page=48,loaded=false,lastView=null;
 const PAGE=48;
 const T=k=>I18N[lang][k];
@@ -285,14 +291,16 @@ function norm(v){return String(v||"").toLowerCase().replace(/[\u064B-\u065F]/g,"
 function catLabel(c){return c}
 const stEn={free:"Free",freemium:"Freemium",paid:"Paid",trial:"Trial",unverified:"Unverified"};
 const stAr={free:"مجاني",freemium:"مجاني جزئيًا",paid:"مدفوع",trial:"تجربة",unverified:"غير مؤكد"};
+const STOP=new Set(["اريد","ابغي","عايز","عاوز","اداه","ادوات","افضل","اي","علي","على","من","في","الي","الى","عن","مع","هل","ما","the","a","an","for","to","of","i","need","want","tool","tools","best","me","my","and","or","with","that"]);
+const SYNN={};for(const k in SYN)SYNN[norm(k)]=SYN[k];
 function scoreTool(t,ws){
-  const nm=(t.name||"").toLowerCase(),kw=(t.keywords||"").toLowerCase(),ct=(t.category||"").toLowerCase(),
-    ds=((t.desc_en||"")+" "+(t.desc_ar||"")).toLowerCase();
+  const nm=norm(t.name),kw=norm(t.keywords),ct=norm(t.category),ds=norm((t.desc_en||"")+" "+(t.desc_ar||""));
+  const has=(txt,w)=>(" "+txt+" ").includes(" "+w)||(w.length>3&&txt.includes(w));
   let s=0;
-  ws.forEach(w=>{if(nm.includes(w))s+=5;if(kw.includes(w))s+=3;if(ct.includes(w))s+=2;if(ds.includes(w))s+=1});
+  ws.forEach(w=>{if(has(nm,w))s+=5;if(has(kw,w))s+=3;if(has(ct,w))s+=2;if(has(ds,w))s+=1});
+  if(s>0&&t.status&&t.status!=="unverified")s+=0.5;
   return s;
 }
-function finderScore(t,q){return scoreTool(t,tokens(q))}
 function openVC(){
   const b=document.querySelector(".vc-btn"),p=document.querySelector(".vc-panel");
   if(b&&p&&!p.classList.contains("open"))b.click();
@@ -303,20 +311,38 @@ function toSec(id){setDrawer(false);goHome();setTimeout(()=>{const e=$(id);if(e)
 function applyTheme(){document.documentElement.dataset.theme=theme;$("theme").textContent=theme==="dark"?"☀️":"🌙"}
 function applyLang(){
   document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-  document.title=lang==="ar"?"VYRO | محرك بحث أدوات الذكاء الاصطناعي":"VYRO | AI Tools Search";
+  document.title=lang==="ar"?"VYRO | دليل وبحث أدوات الذكاء الاصطناعي":"VYRO | AI Tools Directory & Search";
   document.querySelectorAll("[data-i]").forEach(e=>{const v=T(e.dataset.i);if(typeof v==="string")e.textContent=v});
   document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=T(e.dataset.ph));
   $("exploreBtn").textContent=T("explore");$("langBtn").textContent=T("langBtn");$("homeBtn").textContent=T("home");$("footer").textContent=T("foot");
   if(loaded){stats();renderTools();if(lastView)lastView()}
   else $("sub").textContent=T("subLoading");
 }
+async function fetchAll(){
+  const out=[],step=1000;
+  for(let off=0;off<20000;off+=step){
+    const r=await fetch(SUPABASE_URL+"/rest/v1/tools?select=id,name,category,status,icon,url,desc_en,desc_ar,keywords,platforms&order=id.asc",
+      {headers:{apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+SUPABASE_ANON_KEY,Range:off+"-"+(off+step-1)}});
+    if(!r.ok&&r.status!==206)throw new Error(r.status);
+    const part=await r.json();out.push(...part);
+    if(part.length<step)break;
+  }
+  return out;
+}
+function loaded_ok(data){all=data;loaded=true;stats();renderTools();const u=new URLSearchParams(location.search);if(u.get("q"))show(u.get("q"),true)}
 async function load(){
   try{
-    const r=await fetch(SUPABASE_URL+"/rest/v1/tools?select=id,name,category,status,icon,url,desc_en,desc_ar,keywords,platforms&limit=1000",
-      {headers:{apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+SUPABASE_ANON_KEY}});
-    if(!r.ok)throw new Error(r.status);
-    all=await r.json();loaded=true;stats();renderTools();
-  }catch(e){$("sub").textContent=T("err")(e.message)}
+    const c=JSON.parse(sessionStorage.getItem("vyroCache")||"null");
+    if(c&&Date.now()-c.t<6*3600*1000&&c.d.length){loaded_ok(c.d);return}
+  }catch(e){}
+  try{
+    const d=await fetchAll();
+    try{sessionStorage.setItem("vyroCache",JSON.stringify({t:Date.now(),d}))}catch(e){}
+    loaded_ok(d);
+  }catch(e){
+    $("sub").innerHTML=esc(T("err")(e.message))+' <button class="reset" id="retry">'+(lang==="ar"?"إعادة المحاولة":"Retry")+'</button>';
+    $("retry").onclick=()=>{$("sub").textContent=T("subLoading");load()};
+  }
 }
 function stats(){
   const counts={};
@@ -324,7 +350,7 @@ function stats(){
   const cats=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
   $("sub").textContent=T("sub")(all.length);
   $("s-tools").textContent=all.length;$("s-cats").textContent=cats.length;
-  $("cats").innerHTML=cats.map(([c,k])=>`<div class="cat${c===curCat?" on":""}" data-c="${esc(c)}"><i>${catIcon(c)}</i><div>${esc(c)}</div><small>${T("catCount")(k)}</small></div>`).join("");
+  $("cats").innerHTML=cats.map(([c,k])=>`<button type="button" class="cat${c===curCat?" on":""}" data-c="${esc(c)}"><i>${catIcon(c)}</i><div>${esc(c)}</div><small>${T("catCount")(k)}</small></button>`).join("");
 }
 function baseList(){
   const pl=$("plat").value;
@@ -334,7 +360,7 @@ function card(t,i){
   return `<div class="item">${i?`<div class="n">${i}</div>`:""}<div class="ic">${esc(t.icon||iconFor(t.category))}</div>
   <div class="it"><b>${esc(t.name)}</b><em>${esc(t.category)}</em>${t.status?`<span class="st ${esc(t.status)}">${esc((lang==="ar"?stAr:stEn)[t.status]||t.status)}</span>`:""}<p>${esc(desc(t))}</p>
   <div class="plats">${plats(t).map(p=>`<span>${esc(T("p_"+p)||p)}</span>`).join("")}</div></div>
-  <a class="vis" href="${esc(t.url)}" target="_blank" rel="noopener">${T("visit")}</a></div>`;
+  <a class="vis" href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener">${T("visit")}</a></div>`;
 }
 function renderTools(){
   let list=baseList();
@@ -348,12 +374,12 @@ function renderTools(){
   document.querySelectorAll(".cat").forEach(e=>e.classList.toggle("on",e.dataset.c===curCat));
 }
 function tokens(q){
-  let out=[];
-  String(q).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").split(/\s+/).filter(w=>w.length>1).forEach(w=>{
+  const out=[];
+  norm(q).split(" ").filter(w=>w.length>1&&!STOP.has(w)).forEach(w=>{
     out.push(w);
-    const bare=w.replace(/^(ال|لل|بال|وال)/,"");
-    if(bare!==w&&bare.length>1)out.push(bare);
-    for(const k in SYN)if(w===k||bare===k)out.push(...SYN[k].split(" "));
+    const bare=w.replace(/^(ال|لل|بال|وال|و)(?=.{3,})/,"");
+    if(bare!==w)out.push(bare);
+    for(const k in SYNN)if(w===k||bare===k||(k.length>2&&(w.startsWith(k)||bare.startsWith(k))))out.push(...SYNN[k].split(" "));
   });
   return [...new Set(out)];
 }
@@ -361,11 +387,12 @@ function search(q){
   const ws=tokens(q);
   const list=baseList();
   if(!ws.length)return list.slice(0,20);
-  return list.map(t=>({t,s:scoreTool(t,ws)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).map(x=>x.t).slice(0,20);
+  return list.map(t=>({t,s:scoreTool(t,ws)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).map(x=>x.t).slice(0,60);
 }
 function openResults(){$("home").classList.add("hide");$("results").classList.remove("hide");setDrawer(false);window.scrollTo(0,0)}
-function show(q){
+function show(q,noPush){
   if(!loaded)return;
+  if(!noPush)history.pushState({q},"","?q="+encodeURIComponent(q));
   lastView=()=>show(q);
   const list=search(q);
   openResults();
@@ -379,7 +406,7 @@ function show(q){
   $("src").innerHTML=[a,...more].map((t,i)=>`<span>${i+1} · ${esc(t.name)}</span>`).join("");
   $("list").innerHTML=list.map((t,i)=>card(t,i+1)).join("");
 }
-function goHome(){lastView=null;$("results").classList.add("hide");$("home").classList.remove("hide");$("q").value="";setDrawer(false);window.scrollTo(0,0)}
+function goHome(noPush){lastView=null;if(noPush!==true&&location.search)history.pushState({},"",location.pathname);$("results").classList.add("hide");$("home").classList.remove("hide");$("q").value="";setDrawer(false);window.scrollTo(0,0)}
 const submit=id=>e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();const q=$(id).value.trim();if(q)show(q)}};
 $("go").onclick=()=>{const q=$("q").value.trim();if(q)show(q)};
 $("q").addEventListener("keydown",submit("q"));
@@ -402,6 +429,7 @@ $("homeBtn").onclick=goHome;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")setDrawer(false)});
 document.querySelectorAll(".sug").forEach(s=>s.onclick=()=>{$("q").value=s.dataset.sq;show(s.dataset.sq)});
 $("cats").onclick=e=>{const c=e.target.closest(".cat");if(!c)return;curCat=c.dataset.c;page=PAGE;renderTools();$("toolsSec").scrollIntoView({behavior:"smooth"})};
+window.addEventListener("popstate",()=>{const q=new URLSearchParams(location.search).get("q");if(q&&loaded)show(q,true);else goHome(true)});
 applyTheme();applyLang();load();
 </script>
 <script src="chat.js?v=4"></script>
