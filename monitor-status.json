@@ -1,10 +1,10 @@
 {
- "run_at": "2026-12-28T11:38:01.504Z",
+ "run_at": "2026-12-29T11:04:10.508Z",
  "tools": 680,
  "checked": 680,
  "pricing_ok": 353,
  "feeds_ok": 56,
  "robots_blocked": 12,
- "events_added": 31,
+ "events_added": 29,
  "news_blocked": true
 }
